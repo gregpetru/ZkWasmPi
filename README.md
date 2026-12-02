@@ -43,6 +43,15 @@ Il [CSV riepilogativo](results/tabelle/summary-totale-5-workload-k12.csv) riport
 
 Per consultare i risultati basta aprire il [notebook](results/analisi.ipynb) con i grafici già salvati. Se lo riesegui, lo script [estrai_fasi.py](results/estrai_fasi.py) ricostruisce i tempi delle sei fasi di `prove` dai log K12. L’analisi usa i file locali e non avvia nuove prove sui Raspberry.
 
+### Scaricare i file gestiti con Git LFS
+
+Il notebook e le tabelle sono consultabili senza Git LFS. Solo due file lo richiedono, l’eseguibile Linux x86-64 e la registrazione `perf.data` del Pi 5 nella campagna 02. Se nella copia locale trovi solo i puntatori, installa [Git LFS](https://git-lfs.com/) e dalla radice del repository esegui
+
+```sh
+git lfs install --local
+git lfs pull
+```
+
 ## Limiti dello studio
 
 - **Istruzioni Wasm.** Il [motore zkWasm archiviato](sources/zkwasm/low-k-checked/crates/zkwasm/src/runtime/monitor/plugins/table/instruction.rs#L540) non implementa tutte le istruzioni nella costruzione della traccia per la prova. Per esempio, mancano le somme in virgola mobile `f32.add` e `f64.add` anche nel profilo standard.
