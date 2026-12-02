@@ -1,0 +1,114 @@
+   Compiling delphinus-zkwasm v0.1.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm)
+warning: unused import: `super::utils::image_table::image_table_init_offset`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:10:5
+   |
+10 | use super::utils::image_table::image_table_init_offset;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `super::utils::image_table::GLOBAL_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:11:5
+   |
+11 | use super::utils::image_table::GLOBAL_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::utils::image_table::STACK_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:12:5
+   |
+12 | use super::utils::image_table::STACK_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::zkwasm_circuit::RESERVE_ROWS`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:13:5
+   |
+13 | use super::zkwasm_circuit::RESERVE_ROWS;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::prelude::ParallelSlice`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:7:5
+  |
+7 | use rayon::prelude::ParallelSlice;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::slice::ParallelSliceMut`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:8:5
+  |
+8 | use rayon::slice::ParallelSliceMut;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Column`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:4:5
+  |
+4 | use halo2_proofs::plonk::Column;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Fixed`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:5:5
+  |
+5 | use halo2_proofs::plonk::Fixed;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Instance`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:6:5
+  |
+6 | use halo2_proofs::plonk::Instance;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Column`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:2:5
+  |
+2 | use halo2_proofs::plonk::Column;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Fixed`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:5:5
+  |
+5 | use halo2_proofs::plonk::Fixed;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::fixed_curr`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:8:5
+  |
+8 | use crate::fixed_curr;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::instance_prev`
+  --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:10:5
+   |
+10 | use crate::instance_prev;
+   |     ^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> crates/zkwasm/src/circuits/utils/banked_io.rs:54:74
+   |
+35 |     pub fn bind<F: FieldExt>(&self, meta: &mut ConstraintSystem<F>,
+   |                 - this type parameter
+...
+54 |                 let logical=meta.query_fixed(self.index,Rotation::cur())+F::from((bank*IO_BANK_ROWS) as u64);
+   |                             -------------------------------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Expression<F>`, found type parameter `F`
+   |                             |
+   |                             expected because this is `halo2_proofs::plonk::Expression<F>`
+   |
+   = note:        expected enum `halo2_proofs::plonk::Expression<F>`
+           found type parameter `F`
+help: try wrapping the expression in `halo2_proofs::plonk::Expression::Constant`
+   |
+54 |                 let logical=meta.query_fixed(self.index,Rotation::cur())+halo2_proofs::plonk::Expression::Constant(F::from((bank*IO_BANK_ROWS) as u64));
+   |                                                                          ++++++++++++++++++++++++++++++++++++++++++                                   +
+
+warning: unused import: `rayon::iter::ParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:6:5
+  |
+6 | use rayon::iter::ParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::iter::IndexedParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:5:5
+  |
+5 | use rayon::iter::IndexedParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+warning: `delphinus-zkwasm` (lib) generated 15 warnings
+error: could not compile `delphinus-zkwasm` (lib) due to previous error; 15 warnings emitted

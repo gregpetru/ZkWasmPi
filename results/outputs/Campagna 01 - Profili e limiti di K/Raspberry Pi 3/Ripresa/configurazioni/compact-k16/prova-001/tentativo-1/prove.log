@@ -1,0 +1,84 @@
+===== prove K=16 name=flexe-temperature-compact-k16 =====
+[1/8] Load image...
+phase_timing phase=io.read_wasm elapsed_ms=0
+phase_timing phase=integrity.check_wasm_md5 elapsed_ms=0
+phase_timing phase=wasm.parse_module elapsed_ms=0
+phase_timing phase=prove.load_image elapsed_ms=0
+[2/8] Load params...
+phase_timing phase=io.read_params elapsed_ms=11
+phase_timing phase=integrity.check_params_md5 elapsed_ms=36
+phase_timing phase=halo2.deserialize_params elapsed_ms=4540
+phase_timing phase=prove.load_params elapsed_ms=4589
+[3/8] Executing...
+phase_timing phase=prove.compile_wasm_runtime elapsed_ms=1
+phase_timing phase=prove.execute_wasm elapsed_ms=0
+total guest instructions used 588
+total host api used {}
+phase_timing phase=prove.finalize_execution_tables elapsed_ms=0
+[4/8] Context output is not specified. Skip writing context output...
+phase_timing phase=prove.write_context elapsed_ms=0
+[5/8] Writing traces to "/home/debian/zkwasm-bench/runs/matrix-resume-checked-20260917-v3/pi3/k16/outputs/flexe-temperature-compact-k16/k16/traces"...
+phase_timing phase=prove.write_traces elapsed_ms=1
+[6/8] Build circuit(s)...
+phase_timing phase=prove.build_public_instances elapsed_ms=0
+[7/8] Creating proof(s)...
+phase_timing phase=io.read_circuit_data elapsed_ms=106
+phase_timing phase=integrity.check_circuit_data_md5 elapsed_ms=402
+phase_timing phase=halo2.deserialize_circuit_data elapsed_ms=226
+phase_timing phase=halo2.into_proving_key elapsed_ms=16998
+phase_timing phase=prove.load_proving_key elapsed_ms=17743
+circuit_shape advice_columns=68 instance_columns=1 gates=226 gate_polys=503 gate_queried_cells=2804 advice_queries=269 instance_queries=2 fixed_queries=19 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=10 lookup_tracer_input_sets=20 lookup_tracer_input_exprs=41 lookup_tracer_table_exprs=25 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=9 shuffle_tracer_exprs=18 range_check_rels=9 permutation_columns=12 degree=5 blinding_factors=13
+circuit_capacity k=16 domain_rows=65536 max_available_rows=32626 event_entries=7904 maximal_pages=2 instruction_entries=126 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=11
+trace_summary k=16 is_last_slice=true event_entries=588 event_capacity=7904 event_padding_entries=7316 event_padding_ratio_ppm=925607 max_available_rows=32626 mtable_entries=1185 memory_writing_entries=554 raw_memory_ops=1185 raw_read_ops=631 raw_write_ops=554 mtable_read_entries=631 mtable_write_entries=554 mtable_init_entries=0 mtable_stack_entries=1185 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=588 padded_entries=7904 rows_per_entry=4 live_rows=2352 padded_rows=31616 padding_rows=29264
+row_usage table=mtable logical_entries=1185 max_available_rows=32626 estimated_padding_rows=31441
+trace_opcode opcode=bin events=127 raw_memory_ops=381 raw_read_ops=254 raw_write_ops=127
+trace_opcode opcode=binbit events=45 raw_memory_ops=135 raw_read_ops=90 raw_write_ops=45
+trace_opcode opcode=binshift events=21 raw_memory_ops=63 raw_read_ops=42 raw_write_ops=21
+trace_opcode opcode=br events=8 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+trace_opcode opcode=brif events=11 raw_memory_ops=11 raw_read_ops=11 raw_write_ops=0
+trace_opcode opcode=call events=14 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+trace_opcode opcode=const events=140 raw_memory_ops=140 raw_read_ops=0 raw_write_ops=140
+trace_opcode opcode=conversion events=1 raw_memory_ops=2 raw_read_ops=1 raw_write_ops=1
+trace_opcode opcode=foreignpluginstart events=4 raw_memory_ops=7 raw_read_ops=4 raw_write_ops=3
+trace_opcode opcode=localget events=156 raw_memory_ops=312 raw_read_ops=156 raw_write_ops=156
+trace_opcode opcode=localset events=32 raw_memory_ops=64 raw_read_ops=32 raw_write_ops=32
+trace_opcode opcode=localtee events=2 raw_memory_ops=4 raw_read_ops=2 raw_write_ops=2
+trace_opcode opcode=rel events=12 raw_memory_ops=36 raw_read_ops=24 raw_write_ops=12
+trace_opcode opcode=return events=15 raw_memory_ops=30 raw_read_ops=15 raw_write_ops=15
+function_timing function=prepare_mtable elapsed_us=3089
+function_timing function=prepare_memory_info_for_etable elapsed_us=762
+function_timing function=circuit.prepare_assignment elapsed_us=4020
+function_timing function=init_foreign_table_index elapsed_us=348
+function_timing function=init_range_chip elapsed_us=613
+function_timing function=assign_context_cont_chip elapsed_us=5
+function_timing function=assign_external_host_call_table elapsed_us=261
+function_timing function=etable.init elapsed_us=3253
+function_timing function=etable.assign_pre_initialization_state elapsed_us=13
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=3
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=195
+function_timing function=assign_bit_table elapsed_us=5732
+opcode_timing opcode=bin calls=127 total_ns=3758990 max_ns=95312 avg_ns=29598
+opcode_timing opcode=binbit calls=45 total_ns=832758 max_ns=25417 avg_ns=18505
+opcode_timing opcode=binshift calls=21 total_ns=923120 max_ns=124479 avg_ns=43958
+opcode_timing opcode=br calls=8 total_ns=12135 max_ns=2552 avg_ns=1516
+opcode_timing opcode=brif calls=11 total_ns=1146192 max_ns=141666 avg_ns=104199
+opcode_timing opcode=call calls=14 total_ns=128332 max_ns=15521 avg_ns=9166
+opcode_timing opcode=const calls=140 total_ns=1027441 max_ns=23333 avg_ns=7338
+opcode_timing opcode=conversion calls=1 total_ns=29114 max_ns=29114 avg_ns=29114
+opcode_timing opcode=foreignpluginstart calls=4 total_ns=61094 max_ns=20052 avg_ns=15273
+opcode_timing opcode=localget calls=156 total_ns=2162798 max_ns=60729 avg_ns=13864
+opcode_timing opcode=localset calls=32 total_ns=434685 max_ns=17500 avg_ns=13583
+opcode_timing opcode=localtee calls=2 total_ns=30364 max_ns=15260 avg_ns=15182
+opcode_timing opcode=rel calls=12 total_ns=1806239 max_ns=194270 avg_ns=150519
+opcode_timing opcode=return calls=15 total_ns=334269 max_ns=27292 avg_ns=22284
+function_timing function=etable.assign_entries elapsed_us=19914
+function_timing function=assign_frame_table elapsed_us=21417
+function_timing function=assign_mtable elapsed_us=8175
+function_timing function=assign_post_image_table_chip elapsed_us=51475
+function_timing function=assign_pre_image_table_chip elapsed_us=55644
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=37381
+function_timing function=assign_etable elapsed_us=61495
+function_timing function=circuit.assign_all_chips elapsed_us=61902
+function_timing function=circuit.constrain_permutations elapsed_us=3

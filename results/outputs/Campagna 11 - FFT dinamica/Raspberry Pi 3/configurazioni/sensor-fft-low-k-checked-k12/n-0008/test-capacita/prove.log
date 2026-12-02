@@ -1,0 +1,24 @@
+[1/8] Load image...
+phase_timing phase=io.read_wasm elapsed_ms=0
+phase_timing phase=integrity.check_wasm_md5 elapsed_ms=0
+phase_timing phase=wasm.parse_module elapsed_ms=1
+phase_timing phase=prove.load_image elapsed_ms=1
+[2/8] Load params...
+phase_timing phase=io.read_params elapsed_ms=0
+phase_timing phase=integrity.check_params_md5 elapsed_ms=2
+phase_timing phase=halo2.deserialize_params elapsed_ms=281
+phase_timing phase=prove.load_params elapsed_ms=285
+[3/8] Executing...
+phase_timing phase=prove.compile_wasm_runtime elapsed_ms=4
+phase_timing phase=prove.execute_wasm elapsed_ms=6
+total guest instructions used 3054
+total host api used {}
+phase_timing phase=prove.finalize_execution_tables elapsed_ms=3
+[4/8] Context output is not specified. Skip writing context output...
+phase_timing phase=prove.write_context elapsed_ms=0
+[5/8] Writing traces to "/home/debian/zkwasm-bench/campaigns/fft-low-k-checked-dynamic-8to4096-20x-20261026-v1/pi3/runs/n8-k12/boundary-probe/proof/traces"...
+phase_timing phase=prove.write_traces elapsed_ms=5
+[6/8] Build circuit(s)...
+phase_timing phase=prove.build_public_instances elapsed_ms=0
+[7/8] Creating proof(s)...
+Error: Only support single slice for non-continuation mode but 5 provided. You could increase K or enable continuation feature.

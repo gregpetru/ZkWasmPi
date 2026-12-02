@@ -1,0 +1,43 @@
+[package]
+name = "zkwasm-cli"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+env_logger = "0.9.3"
+halo2aggregator-s = { git = "https://github.com/DelphinusLab/halo2aggregator-s.git", tag = "stable-logup-shuffle-v1.0.1" }
+log = "0.4.17"
+md5 = "0.7.0"
+sha2 = "0.10.6"
+specs = { path = "../specs" }
+clap = { version = "3.2.22", features = ["derive","cargo"] }
+hex = "0.4.3"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+wabt = "0.10.0"
+delphinus-zkwasm = { path = "../zkwasm" }
+delphinus-host = { path = "../host" }
+anyhow.workspace = true
+bincode.workspace = true
+halo2_proofs.workspace = true
+indicatif = "0.17.7"
+console = "0.15.8"
+cfg-if.workspace = true
+circuits-batcher.workspace = true
+poseidon.workspace = true
+
+[features]
+default = []
+timing = ["delphinus-zkwasm/timing"]
+compact-circuit = ["delphinus-zkwasm/compact-circuit"]
+low-k-capacity = ["delphinus-zkwasm/low-k-capacity", "specs/low-k-capacity"]
+unsafe-low-k = ["delphinus-zkwasm/unsafe-low-k", "specs/unsafe-low-k"]
+low-k-byte-range = ["unsafe-low-k", "delphinus-zkwasm/low-k-byte-range"]
+low-k-checked = ["low-k-capacity", "delphinus-zkwasm/low-k-checked"]
+profile = ["timing", "delphinus-zkwasm/profile", "circuits-batcher/profile"]
+perf = ["circuits-batcher/perf"]
+cuda = ["delphinus-zkwasm/cuda"]
+uniform-circuit = ["delphinus-zkwasm/uniform-circuit"]
+continuation = ["uniform-circuit", "delphinus-zkwasm/continuation", "specs/continuation"]

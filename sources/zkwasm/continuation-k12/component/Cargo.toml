@@ -1,0 +1,32 @@
+[package]
+name = "low-k-state-component"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Deliberately independent of the complete VM: no Wasmi/WABT/RocksDB needed.
+# Seed this new workspace's lockfile from engine/Cargo.lock and resolve once;
+# all subsequent builds MUST use --locked. Keep the pinned Halo2 revision.
+[workspace]
+
+[dependencies]
+halo2_proofs = { git = "https://github.com/DelphinusLab/halo2-gpu-specific.git", tag = "stable-logup-shuffle-v1.0.1" }
+rand = "=0.8.5"
+hex = "=0.4.3"
+serde_json = "=1.0.140"
+
+[[test]]
+name = "continuation_banked_state"
+path = "../crates/zkwasm/tests/continuation_banked_state.rs"
+
+[[test]]
+name = "continuation_banked_lookup"
+path = "../crates/zkwasm/tests/continuation_banked_lookup.rs"
+
+[[test]]
+name = "continuation_banked_memory"
+path = "../crates/zkwasm/tests/continuation_banked_memory.rs"
+
+[[test]]
+name = "continuation_metadata_range"
+path = "../crates/zkwasm/tests/continuation_metadata_range.rs"

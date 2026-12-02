@@ -1,0 +1,160 @@
+warning: unused import: `super::utils::image_table::image_table_init_offset`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:10:5
+   |
+10 | use super::utils::image_table::image_table_init_offset;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `super::utils::image_table::GLOBAL_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:11:5
+   |
+11 | use super::utils::image_table::GLOBAL_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::utils::image_table::STACK_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:12:5
+   |
+12 | use super::utils::image_table::STACK_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::zkwasm_circuit::RESERVE_ROWS`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:13:5
+   |
+13 | use super::zkwasm_circuit::RESERVE_ROWS;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::prelude::ParallelSlice`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:7:5
+  |
+7 | use rayon::prelude::ParallelSlice;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::slice::ParallelSliceMut`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:8:5
+  |
+8 | use rayon::slice::ParallelSliceMut;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Column`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:4:5
+  |
+4 | use halo2_proofs::plonk::Column;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Fixed`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:5:5
+  |
+5 | use halo2_proofs::plonk::Fixed;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Instance`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/mod.rs:6:5
+  |
+6 | use halo2_proofs::plonk::Instance;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Column`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:2:5
+  |
+2 | use halo2_proofs::plonk::Column;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `halo2_proofs::plonk::Fixed`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:5:5
+  |
+5 | use halo2_proofs::plonk::Fixed;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::fixed_curr`
+ --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:8:5
+  |
+8 | use crate::fixed_curr;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::instance_prev`
+  --> crates/zkwasm/src/foreign/wasm_input_helper/circuits/config.rs:10:5
+   |
+10 | use crate::instance_prev;
+   |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::iter::ParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:6:5
+  |
+6 | use rayon::iter::ParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::iter::IndexedParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:5:5
+  |
+5 | use rayon::iter::IndexedParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+  --> crates/zkwasm/src/circuits/./post_image_table/banked.rs:54:45
+   |
+54 |     pub(in crate::circuits) fn assign(self, mut layouter: impl Layouter<F>, assigner: &ImageTableAssigner,
+   |                                             ----^^^^^^^^
+   |                                             |
+   |                                             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: method `configure_in_post_init_memory_table` is never used
+   --> crates/zkwasm/src/circuits/mtable/mod.rs:498:32
+    |
+482 | impl<F: FieldExt> MemoryTableConfig<F> {
+    | -------------------------------------- method in this implementation
+...
+498 |     pub(in crate::circuits) fn configure_in_post_init_memory_table(
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: method `init_memory_offset` is never used
+   --> crates/zkwasm/src/circuits/utils/image_table.rs:185:19
+    |
+147 | impl ImageTableAssigner {
+    | ----------------------- method in this implementation
+...
+185 |     pub(crate) fn init_memory_offset(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: `delphinus-zkwasm` (lib) generated 18 warnings (run `cargo fix --lib -p delphinus-zkwasm` to apply 14 suggestions)
+   Compiling delphinus-zkwasm v0.1.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm)
+warning: use of deprecated method `wasmi::MemoryInstance::get`: use get_into or get_value method instead
+  --> crates/zkwasm/tests/continuation_banked_vm.rs:68:23
+   |
+68 |     assert_eq!(memory.get(0, 8).unwrap(), 42u64.to_le_bytes());
+   |                       ^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `delphinus-zkwasm` (test "continuation_banked_vm") generated 1 warning
+    Finished release [optimized] target(s) in 2m 13s
+     Running tests/continuation_banked_vm.rs (/home/debian/zkwasm-bench/experiments/low-k-continuation/target/release/deps/continuation_banked_vm-06e87e23a03f9d1c)
+
+running 3 tests
+test banked_vm_k12_empty_and_zero_public_io ... thread 'banked_vm_k12_empty_and_zero_public_io' panicked at /home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm/src/circuits/etable/allocator.rs:498:47:
+index out of bounds: the len is 10 but the index is 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test banked_vm_k12_last_word_of_eighth_page_survives_boundary ... BANKED_VM k=12 slices=3 reference_heap_word=42
+thread 'banked_vm_k12_last_word_of_eighth_page_survives_boundary' panicked at /home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm/src/circuits/etable/allocator.rs:498:47:
+index out of bounds: the len is 10 but the index is 10
+FAILED
+test banked_vm_k12_write_42_preserves_frames_globals_and_reads_after_boundary ... BANKED_VM k=12 slices=3 reference_heap_word=42
+thread 'banked_vm_k12_write_42_preserves_frames_globals_and_reads_after_boundary' panicked at /home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm/src/circuits/etable/allocator.rs:498:47:
+index out of bounds: the len is 10 but the index is 10
+FAILED
+
+failures:
+
+failures:
+    banked_vm_k12_empty_and_zero_public_io
+    banked_vm_k12_last_word_of_eighth_page_survives_boundary
+    banked_vm_k12_write_42_preserves_frames_globals_and_reads_after_boundary
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p delphinus-zkwasm --test continuation_banked_vm`

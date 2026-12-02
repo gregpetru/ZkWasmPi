@@ -1,0 +1,197 @@
+epoch,elapsed_ms,event,broad_phase,phase,message
+1792765169.566824,150,broad_phase,1_load_image,1_load_image,[1/8] Load image...
+1792765169.587831,171,log,1_load_image,1_load_image,phase_timing phase=io.read_wasm elapsed_ms=21
+1792765169.588176,172,log,1_load_image,1_load_image,phase_timing phase=integrity.check_wasm_md5 elapsed_ms=0
+1792765169.598137,181,log,1_load_image,1_load_image,phase_timing phase=wasm.parse_module elapsed_ms=10
+1792765169.598427,182,log,1_load_image,1_load_image,phase_timing phase=prove.load_image elapsed_ms=31
+1792765169.598527,182,broad_phase,2_load_params,2_load_params,[2/8] Load params...
+1792765169.599029,182,log,2_load_params,2_load_params,phase_timing phase=io.read_params elapsed_ms=0
+1792765169.601964,185,log,2_load_params,2_load_params,phase_timing phase=integrity.check_params_md5 elapsed_ms=2
+1792765170.082295,666,log,2_load_params,2_load_params,phase_timing phase=halo2.deserialize_params elapsed_ms=480
+1792765170.082574,666,log,2_load_params,2_load_params,phase_timing phase=prove.load_params elapsed_ms=484
+1792765170.090018,673,broad_phase,3_executing,3_executing,[3/8] Executing...
+1792765170.097784,681,log,3_executing,3_executing,phase_timing phase=prove.compile_wasm_runtime elapsed_ms=7
+1792765170.098829,682,log,3_executing,3_executing,phase_timing phase=prove.execute_wasm elapsed_ms=1
+1792765170.099509,683,log,3_executing,3_executing,phase_timing phase=prove.finalize_execution_tables elapsed_ms=0
+1792765170.099619,683,broad_phase,4_context_output_is_not_specified_skip_writing_context_output,4_context_output_is_not_specified_skip_writing_context_output,[4/8] Context output is not specified. Skip writing context output...
+1792765170.099838,683,log,4_context_output_is_not_specified_skip_writing_context_output,4_context_output_is_not_specified_skip_writing_context_output,phase_timing phase=prove.write_context elapsed_ms=0
+1792765170.099962,683,broad_phase,5_writing_traces_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_traces,5_writing_traces_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_traces,"[5/8] Writing traces to ""/home/debian/zkwasm-bench/campaigns/phase-memory-5workloads-10x-20261023-v2/pizero2/runs/temperature-preprocess-low-k-checked-k12/r002/attempt-1/proof/traces""..."
+1792765170.101033,684,log,5_writing_traces_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_traces,5_writing_traces_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_traces,phase_timing phase=prove.write_traces elapsed_ms=1
+1792765170.101293,685,broad_phase,6_build_circuit,6_build_circuit,[6/8] Build circuit(s)...
+1792765170.101460,685,log,6_build_circuit,6_build_circuit,phase_timing phase=prove.build_public_instances elapsed_ms=0
+1792765170.101543,685,broad_phase,7_creating_proof,7_creating_proof,[7/8] Creating proof(s)...
+1792765170.227639,811,log,7_creating_proof,7_creating_proof,phase_timing phase=io.read_circuit_data elapsed_ms=125
+1792765170.261943,845,log,7_creating_proof,7_creating_proof,phase_timing phase=integrity.check_circuit_data_md5 elapsed_ms=34
+1792765170.355928,939,log,7_creating_proof,7_creating_proof,phase_timing phase=halo2.deserialize_circuit_data elapsed_ms=93
+1792765170.362010,945,start,7_creating_proof,compress_selectors,Start:   compress selectors ...
+1792765170.367562,951,end,7_creating_proof,7_creating_proof,End:     compress selectors ... ....................................................5.502ms
+1792765170.368177,952,start,7_creating_proof,fixed_polys,Start:   fixed polys ...
+1792765170.497456,1081,end,7_creating_proof,7_creating_proof,End:     fixed polys ... ...........................................................129.886ms
+1792765171.494116,2077,start,7_creating_proof,build_pk_time,Start:   build pk time...
+1792765171.494673,2078,start,7_creating_proof,prepare_delta_omegas,··Start:   prepare delta_omegas
+1792765171.503599,2087,end,7_creating_proof,build_pk_time,··End:     prepare delta_omegas ....................................................9.362ms
+1792765171.504331,2088,start,7_creating_proof,prepare_permutations,··Start:   prepare permutations
+1792765171.513492,2097,end,7_creating_proof,build_pk_time,··End:     prepare permutations ....................................................9.844ms
+1792765171.513913,2097,start,7_creating_proof,prepare_poly,··Start:   prepare poly
+1792765171.597371,2181,end,7_creating_proof,build_pk_time,··End:     prepare poly ............................................................80.815ms
+1792765172.401165,2985,end,7_creating_proof,7_creating_proof,End:     build pk time... ..........................................................906.801ms
+1792765172.401548,2985,start,7_creating_proof,l_poly,Start:   l poly
+1792765172.588663,3172,end,7_creating_proof,7_creating_proof,End:     l poly ....................................................................184.000ms
+1792765172.589062,3172,start,7_creating_proof,prepare_ev,Start:   prepare ev
+1792765175.961229,6545,end,7_creating_proof,7_creating_proof,End:     prepare ev ................................................................3.375s
+1792765175.972478,6556,log,7_creating_proof,7_creating_proof,phase_timing phase=halo2.into_proving_key elapsed_ms=5615
+1792765175.973193,6557,log,7_creating_proof,7_creating_proof,phase_timing phase=prove.load_proving_key elapsed_ms=5870
+1792765175.973848,6557,start,7_creating_proof,creating_proof,Start:   creating proof ...
+1792765177.294923,7878,start,7_creating_proof,instance,··Start:   instance
+1792765177.428354,8012,end,7_creating_proof,creating_proof,··End:     instance ................................................................133.113ms
+1792765177.431362,8015,start,7_creating_proof,advice,··Start:   advice
+1792765177.440888,8024,start,7_creating_proof,prepare_collection,····Start:   prepare collection
+1792765177.474525,8058,start,7_creating_proof,synthesize,······Start:   synthesize
+1792765177.481128,8064,start,7_creating_proof,prepare_assignment,········Start:   Prepare assignment
+1792765177.482388,8066,start,7_creating_proof,prepare_image_table_assigner,··········Start:   Prepare image table assigner
+1792765177.482666,8066,end,7_creating_proof,prepare_assignment,··········End:     Prepare image table assigner ....................................13.645µs
+1792765177.482829,8066,start,7_creating_proof,prepare_mtable,··········Start:   Prepare mtable
+1792765177.488203,8072,end,7_creating_proof,prepare_assignment,··········End:     Prepare mtable ..................................................4.493ms
+1792765177.488481,8072,start,7_creating_proof,prepare_memory_info_for_etable,··········Start:   Prepare memory info for etable
+1792765177.488878,8072,end,7_creating_proof,prepare_assignment,··········End:     Prepare memory info for etable ..................................1.300ms
+1792765177.489044,8072,end,7_creating_proof,synthesize,········End:     Prepare assignment ................................................6.012ms
+1792765177.489216,8073,start,7_creating_proof,assign,········Start:   Assign
+1792765177.489319,8073,start,7_creating_proof,init_range_chip,··········Start:   Init range chip
+1792765177.489434,8073,start,7_creating_proof,init_foreign_table_index,············Start:   Init foreign table index
+1792765177.489636,8073,end,7_creating_proof,init_range_chip,··········End:     Init foreign table index ........................................67.916µs
+1792765177.489774,8073,start,7_creating_proof,assign_bit_table,··········Start:   Assign bit table
+1792765177.489892,8073,start,7_creating_proof,assign_etable,··········Start:   Assign etable
+1792765177.490054,8073,end,7_creating_proof,assign_bit_table,············End:     Init range chip ...............................................111.093µs
+1792765177.490204,8074,start,7_creating_proof,etable_init,··············Start:   etable.init
+1792765177.490319,8074,start,7_creating_proof,assign_external_host_call_table,··············Start:   Assign external host call table
+1792765177.490494,8074,start,7_creating_proof,assign_context_cont_chip,··················Start:   Assign context cont chip
+1792765177.490661,8074,end,7_creating_proof,assign_external_host_call_table,················End:     etable.init ...............................................42.448µs
+1792765177.490798,8074,end,7_creating_proof,etable_init,················End:     Assign context cont chip ..................................12.396µs
+1792765177.490942,8074,start,7_creating_proof,etable_assign_pre_initialization_state,················Start:   etable.assign_pre_initialization_state
+1792765177.491126,8074,end,7_creating_proof,etable_init,················End:     Assign external host call table ...........................111.250µs
+1792765177.491273,8075,start,7_creating_proof,assign_pre_image_table_chip,················Start:   Assign pre image table chip
+1792765177.491405,8075,start,7_creating_proof,assign_post_image_table_chip,················Start:   Assign post image table chip
+1792765177.491580,8075,end,7_creating_proof,assign_pre_image_table_chip,··················End:     etable.assign_pre_initialization_state ..................69.792µs
+1792765177.491734,8075,start,7_creating_proof,etable_assign_rest_ops_first_step,··················Start:   etable.assign_rest_ops_first_step
+1792765177.491911,8075,end,7_creating_proof,assign_pre_image_table_chip,··················End:     etable.assign_rest_ops_first_step .......................17.396µs
+1792765177.492061,8075,start,7_creating_proof,etable_compute_rest_mops_and_jops,··················Start:   etable.compute_rest_mops_and_jops
+1792765177.492238,8076,end,7_creating_proof,assign_pre_image_table_chip,··················End:     etable.compute_rest_mops_and_jops .......................223.905µs
+1792765177.492390,8076,start,7_creating_proof,etable_assign_entries,··················Start:   etable.assign_entries
+1792765177.501264,8085,end,7_creating_proof,assign_pre_image_table_chip,··················End:     Assign bit table ........................................2.453ms
+1792765177.502080,8085,start,7_creating_proof,assign_frame_table,··················Start:   Assign frame table
+1792765177.502693,8086,end,7_creating_proof,assign_pre_image_table_chip,··················End:     Assign post image table chip ............................3.679ms
+1792765177.503326,8087,start,7_creating_proof,assign_mtable,··················Start:   Assign mtable
+1792765177.503933,8087,end,7_creating_proof,assign_pre_image_table_chip,··················End:     Assign frame table ......................................3.598ms
+1792765177.504766,8088,end,7_creating_proof,etable_init,················End:     Assign pre image table chip ...............................8.932ms
+1792765177.511863,8095,end,7_creating_proof,assign_bit_table,··············End:     Assign mtable ...............................................19.082ms
+1792765177.513894,8097,end,7_creating_proof,init_range_chip,············End:     etable.assign_entries .........................................23.051ms
+1792765177.514267,8098,start,7_creating_proof,etable_assign_padding_and_post_initialization_state,············Start:   etable.assign_padding_and_post_initialization_state
+1792765177.514590,8098,end,7_creating_proof,init_range_chip,············End:     etable.assign_padding_and_post_initialization_state ...........1.067ms
+1792765177.514880,8098,end,7_creating_proof,assign,··········End:     Assign etable ...................................................24.756ms
+1792765177.515024,8098,end,7_creating_proof,synthesize,········End:     Assign ............................................................25.609ms
+1792765177.515202,8099,start,7_creating_proof,permutation,········Start:   permutation
+1792765177.515320,8099,end,7_creating_proof,synthesize,········End:     permutation .......................................................3.281µs
+1792765177.515498,8099,end,7_creating_proof,prepare_collection,······End:     synthesize ..........................................................38.707ms
+1792765177.515633,8099,start,7_creating_proof,synthesize_sort_range_check_col,······Start:   synthesize sort range check col
+1792765177.516349,8100,start,7_creating_proof,sort_range_check,········Start:   sort range check
+1792765177.526240,8110,end,7_creating_proof,synthesize_sort_range_check_col,········End:     sort range check ..................................................10.245ms
+1792765177.526920,8110,end,7_creating_proof,prepare_collection,······End:     synthesize sort range check col .....................................12.961ms
+1792765177.529532,8113,end,7_creating_proof,advice,····End:     prepare collection ....................................................101.181ms
+1792765177.529895,8113,start,7_creating_proof,rng,····Start:   rng
+1792765177.539236,8123,end,7_creating_proof,advice,····End:     rng ...................................................................3.483ms
+1792765177.539576,8123,start,7_creating_proof,commit_lagrange,····Start:   commit_lagrange
+1792765178.070916,8654,end,7_creating_proof,advice,····End:     commit_lagrange .......................................................535.895ms
+1792765178.071297,8655,start,7_creating_proof,advice_commitments_projective,····Start:   advice_commitments_projective
+1792765178.071440,8655,end,7_creating_proof,advice,····End:     advice_commitments_projective .........................................459.790µs
+1792765178.119984,8703,end,7_creating_proof,creating_proof,··End:     advice ..................................................................691.804ms
+1792765178.120565,8704,start,7_creating_proof,lookups_10_sets_1_1_2_1_1_1_1_1_4_2,"··Start:   lookups 10, sets=[1, 1, 2, 1, 1, 1, 1, 1, 4, 2]"
+1792765178.126411,8710,start,7_creating_proof,lookup_table_sort,····Start:   lookup table sort
+1792765178.132884,8716,start,7_creating_proof,lookup_table_sort,······Start:   lookup table sort
+1792765178.133303,8717,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................4.416ms
+1792765178.133495,8717,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.133690,8717,end,7_creating_proof,lookup_table_sort,······End:     lookup construct m(X) values cache ratio:99%.........................2.417ms
+1792765178.133884,8717,start,7_creating_proof,lookup_table_sort,······Start:   lookup table sort
+1792765178.140730,8724,start,7_creating_proof,lookup_table_sort,········Start:   lookup table sort
+1792765178.146080,8729,end,7_creating_proof,lookup_table_sort,········End:     lookup table sort .................................................16.454ms
+1792765178.147117,8730,start,7_creating_proof,lookup_construct_m_x_values,········Start:   lookup construct m(X) values
+1792765178.148056,8731,end,7_creating_proof,lookup_table_sort,········End:     lookup table sort .................................................5.512ms
+1792765178.148565,8732,start,7_creating_proof,lookup_construct_m_x_values,········Start:   lookup construct m(X) values
+1792765178.157644,8741,end,7_creating_proof,lookup_table_sort,········End:     lookup construct m(X) values cache ratio:99%.......................4.227ms
+1792765178.160666,8744,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................27.109ms
+1792765178.161257,8745,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.162856,8746,end,7_creating_proof,lookup_table_sort,······End:     lookup construct m(X) values cache ratio:99%.........................15.923ms
+1792765178.167604,8751,start,7_creating_proof,lookup_table_sort,······Start:   lookup table sort
+1792765178.168757,8752,start,7_creating_proof,lookup_table_sort,········Start:   lookup table sort
+1792765178.169378,8753,end,7_creating_proof,lookup_table_sort,········End:     lookup construct m(X) values cache ratio:99%.......................8.770ms
+1792765178.183254,8767,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................15.052ms
+1792765178.188923,8772,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.189572,8773,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................15.408ms
+1792765178.189906,8773,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.190547,8774,end,7_creating_proof,lookup_table_sort,······End:     lookup construct m(X) values cache ratio:99%.........................2.479ms
+1792765178.191616,8775,start,7_creating_proof,lookup_table_sort,······Start:   lookup table sort
+1792765178.201145,8784,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................7.258ms
+1792765178.202099,8785,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.210995,8794,start,7_creating_proof,lookup_table_sort,········Start:   lookup table sort
+1792765178.217054,8800,end,7_creating_proof,lookup_construct_m_x_values,········End:     lookup construct m(X) values cache ratio:89%.......................12.426ms
+1792765178.217327,8801,start,7_creating_proof,lookup_table_sort,········Start:   lookup table sort
+1792765178.221961,8805,end,7_creating_proof,lookup_construct_m_x_values,········End:     lookup table sort .................................................10.722ms
+1792765178.222585,8806,start,7_creating_proof,lookup_construct_m_x_values,········Start:   lookup construct m(X) values
+1792765178.229383,8813,end,7_creating_proof,lookup_construct_m_x_values,········End:     lookup construct m(X) values cache ratio:98%.......................7.435ms
+1792765178.232080,8815,end,7_creating_proof,lookup_table_sort,······End:     lookup table sort ...................................................14.425ms
+1792765178.232404,8816,start,7_creating_proof,lookup_construct_m_x_values,······Start:   lookup construct m(X) values
+1792765178.234035,8817,end,7_creating_proof,lookup_table_sort,······End:     lookup construct m(X) values cache ratio:99%.........................1.940ms
+1792765178.238823,8822,end,7_creating_proof,lookups_10_sets_1_1_2_1_1_1_1_1_4_2,····End:     lookup construct m(X) values cache ratio:78%...........................54.095ms
+1792765178.252841,8836,start,7_creating_proof,lookup_table_sort,····Start:   lookup table sort
+1792765178.259351,8843,end,7_creating_proof,lookups_10_sets_1_1_2_1_1_1_1_1_4_2,····End:     lookup table sort .....................................................6.798ms
+1792765178.259856,8843,start,7_creating_proof,lookup_construct_m_x_values,····Start:   lookup construct m(X) values
+1792765178.266081,8849,end,7_creating_proof,lookups_10_sets_1_1_2_1_1_1_1_1_4_2,····End:     lookup construct m(X) values cache ratio:89%...........................6.160ms
+1792765178.276290,8860,end,7_creating_proof,creating_proof,"··End:     lookups 10, sets=[1, 1, 2, 1, 1, 1, 1, 1, 4, 2] .........................155.935ms"
+1792765178.278625,8862,start,7_creating_proof,total_shuffles_8_groups_4_4_4_4_4_4_4_3,"··Start:   total shuffles 8, groups:[4, 4, 4, 4, 4, 4, 4, 3]"
+1792765178.300963,8884,end,7_creating_proof,creating_proof,"··End:     total shuffles 8, groups:[4, 4, 4, 4, 4, 4, 4, 3] .......................17.843ms"
+1792765178.301558,8885,start,7_creating_proof,lookups_commit_product,··Start:   lookups commit product
+1792765178.438321,9022,end,7_creating_proof,creating_proof,··End:     lookups commit product ..................................................140.812ms
+1792765178.438903,9022,start,7_creating_proof,lookups_add_blinding_value,··Start:   lookups add blinding value
+1792765178.440406,9024,end,7_creating_proof,creating_proof,··End:     lookups add blinding value ..............................................3.271ms
+1792765178.440870,9024,start,7_creating_proof,lookups_msm_and_fft,··Start:   lookups msm and fft
+1792765181.794164,12378,end,7_creating_proof,creating_proof,··End:     lookups msm and fft .....................................................3.353s
+1792765181.794825,12378,start,7_creating_proof,shuffles_commit_product,··Start:   shuffles commit product
+1792765181.837855,12421,end,7_creating_proof,creating_proof,··End:     shuffles commit product .................................................40.882ms
+1792765181.838379,12422,start,7_creating_proof,shuffles_add_blinding_value,··Start:   shuffles add blinding value
+1792765181.838522,12422,end,7_creating_proof,creating_proof,··End:     shuffles add blinding value .............................................1.616ms
+1792765181.838665,12422,start,7_creating_proof,shuffles_msm_and_fft,··Start:   shuffles msm and fft
+1792765183.450697,14034,end,7_creating_proof,creating_proof,··End:     shuffles msm and fft ....................................................1.613s
+1792765183.451486,14035,start,7_creating_proof,permutation_commit,··Start:   permutation commit
+1792765184.645489,15229,end,7_creating_proof,creating_proof,··End:     permutation commit ......................................................1.194s
+1792765184.656048,15239,start,7_creating_proof,vanishing_commit,··Start:   vanishing commit
+1792765184.896234,15480,end,7_creating_proof,creating_proof,··End:     vanishing commit ........................................................240.117ms
+1792765184.896753,15480,start,7_creating_proof,h_poly,··Start:   h_poly
+1792765184.896999,15480,start,7_creating_proof,lagrange_to_coeff_st,····Start:   lagrange_to_coeff_st
+1792765185.369311,15953,end,7_creating_proof,h_poly,····End:     lagrange_to_coeff_st ..................................................472.035ms
+1792765192.035213,22619,start,7_creating_proof,expressions,····Start:   expressions
+1792765240.385906,70969,end,7_creating_proof,h_poly,····End:     expressions ...........................................................48.350s
+1792765240.386721,70970,start,7_creating_proof,permutations,····Start:   permutations
+1792765240.931448,71515,end,7_creating_proof,h_poly,····End:     permutations ..........................................................545.503ms
+1792765240.931878,71515,start,7_creating_proof,eval_h_lookups,····Start:   eval_h_lookups
+1792765242.856904,73440,end,7_creating_proof,h_poly,····End:     eval_h_lookups ........................................................1.925s
+1792765242.860935,73444,start,7_creating_proof,eval_h_shuffles,····Start:   eval_h_shuffles
+1792765243.620839,74204,end,7_creating_proof,h_poly,····End:     eval_h_shuffles .......................................................761.161ms
+1792765243.634087,74217,end,7_creating_proof,creating_proof,··End:     h_poly ..................................................................58.737s
+1792765243.634507,74218,start,7_creating_proof,vanishing_construct,··Start:   vanishing construct
+1792765244.998259,75582,end,7_creating_proof,creating_proof,··End:     vanishing construct .....................................................1.364s
+1792765244.998634,75582,start,7_creating_proof,eval_poly,··Start:   eval poly
+1792765245.309119,75892,end,7_creating_proof,creating_proof,··End:     eval poly ...............................................................310.652ms
+1792765245.309480,75893,start,7_creating_proof,eval_poly_vanishing,··Start:   eval poly vanishing
+1792765245.315222,75899,end,7_creating_proof,creating_proof,··End:     eval poly vanishing .....................................................6.131ms
+1792765245.315645,75899,start,7_creating_proof,eval_poly_permutation,··Start:   eval poly permutation
+1792765245.358993,75942,end,7_creating_proof,creating_proof,··End:     eval poly permutation ...................................................43.543ms
+1792765245.365330,75949,start,7_creating_proof,eval_poly_lookups,··Start:   eval poly lookups
+1792765245.391793,75975,end,7_creating_proof,creating_proof,··End:     eval poly lookups .......................................................32.961ms
+1792765245.392130,75975,start,7_creating_proof,eval_poly_shuffles,··Start:   eval poly shuffles
+1792765245.402224,75986,end,7_creating_proof,creating_proof,··End:     eval poly shuffles ......................................................10.329ms
+1792765245.402602,75986,start,7_creating_proof,multi_open,··Start:   multi open
+1792765247.243125,77826,end,7_creating_proof,creating_proof,··End:     multi open ..............................................................1.840s
+1792765249.102158,79686,end,7_creating_proof,7_creating_proof,End:     creating proof ... ........................................................73.128s
+1792765249.103537,79687,log,7_creating_proof,7_creating_proof,phase_timing phase=prove.create_proof elapsed_ms=73131
+1792765249.104029,79687,log,7_creating_proof,7_creating_proof,phase_timing phase=prove.save_proof elapsed_ms=0
+1792765249.104253,79688,broad_phase,8_saving_proof_load_info_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_temperature_preprocess_low_k_checked_k12_loadinfo_json,8_saving_proof_load_info_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_temperature_preprocess_low_k_checked_k12_loadinfo_json,"[8/8] Saving proof load info to ""/home/debian/zkwasm-bench/campaigns/phase-memory-5workloads-10x-20261023-v2/pizero2/runs/temperature-preprocess-low-k-checked-k12/r002/attempt-1/proof/temperature-preprocess-low-k-checked-k12.loadinfo.json""..."
+1792765249.105037,79688,log,8_saving_proof_load_info_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_temperature_preprocess_low_k_checked_k12_loadinfo_json,8_saving_proof_load_info_to_home_debian_zkwasm_bench_campaigns_phase_memory_5workloads_10x_20261023_v2_pizero2_runs_temperature_preprocess_low_k_checked_k12_r002_attempt_1_proof_temperature_preprocess_low_k_checked_k12_loadinfo_json,phase_timing phase=prove.save_loadinfo elapsed_ms=0

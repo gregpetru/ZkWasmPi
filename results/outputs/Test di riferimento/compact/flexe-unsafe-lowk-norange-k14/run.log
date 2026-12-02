@@ -1,0 +1,78 @@
+Attenzione: non trovo /home/debian/flexe-zkwasm-working/zkwasm/workspace/flexe-zkwasm-compact/params/k14/K14.params ne' /home/debian/flexe-zkwasm-working/zkwasm/workspace/params-k-scan/k14/K14.params. Il setup potrebbe fallire se i parametri K14 non sono gia' disponibili.
+===== setup K=14 name=flexe-unsafe-lowk-norange-k14 =====
+[1/5] Building params for K = 14...
+phase_timing phase=setup.generate_params elapsed_ms=1401
+phase_timing phase=setup.write_params elapsed_ms=83
+[2/5] Compiling...
+phase_timing phase=setup.compile_wasm_runtime elapsed_ms=0
+phase_timing phase=setup.finalize_compilation_table elapsed_ms=0
+[3/5] Building circuit data...
+circuit_shape advice_columns=59 instance_columns=1 gates=217 gate_polys=476 gate_queried_cells=2698 advice_queries=251 instance_queries=2 fixed_queries=15 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=9 lookup_tracer_input_sets=13 lookup_tracer_input_exprs=34 lookup_tracer_table_exprs=24 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=0 shuffle_tracer_exprs=0 range_check_rels=0 permutation_columns=12 degree=5 blinding_factors=13
+Start:   Prepare assignment
+circuit_capacity k=14 domain_rows=16384 max_available_rows=16242 event_entries=3808 maximal_pages=1 instruction_entries=123 br_entries=1
+··Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=3
+··End:     Prepare image table assigner ............................................5.948µs
+··Start:   Prepare mtable
+trace_summary k=14 is_last_slice=true event_entries=0 event_capacity=3808 event_padding_entries=3808 event_padding_ratio_ppm=1000000 max_available_rows=16242 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=3808 rows_per_entry=4 live_rows=0 padded_rows=15232 padding_rows=15232
+row_usage table=mtable logical_entries=0 max_available_rows=16242 estimated_padding_rows=16242
+function_timing function=prepare_mtable elapsed_us=16
+··End:     Prepare mtable ..........................................................17.794µs
+··Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=1
+··End:     Prepare memory info for etable ..........................................3.285µs
+End:     Prepare assignment ........................................................60.020µs
+function_timing function=circuit.prepare_assignment elapsed_us=100
+Start:   Assign
+··Start:   Init range chip
+····Start:   Assign external host call table
+····Start:   Assign bit table
+········Start:   Assign context cont chip
+········Start:   Assign etable
+········Start:   Assign post image table chip
+········Start:   Assign pre image table chip
+··········Start:   etable.init
+function_timing function=assign_context_cont_chip elapsed_us=21
+················End:     Assign context cont chip ..................................1.270ms
+················Start:   Assign frame table
+··············Start:   Init foreign table index
+function_timing function=etable.init elapsed_us=405
+··················End:     etable.init .............................................422.177µs
+··················Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=6
+··················End:     etable.assign_pre_initialization_state ..................9.498µs
+··················Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=1
+··················End:     etable.assign_rest_ops_first_step .......................5.647µs
+··················Start:   etable.compute_rest_mops_and_jops
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=0
+··················End:     etable.compute_rest_mops_and_jops .......................4.228µs
+··················Start:   etable.assign_entries
+function_timing function=etable.assign_entries elapsed_us=67
+··················End:     etable.assign_entries ...................................82.061µs
+··················Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=init_range_chip elapsed_us=3721
+··················End:     Init range chip .........................................3.805ms
+··················Start:   Assign mtable
+thread '<unnamed>' panicked at /home/debian/flexe-zkwasm-working/zkwasm/engine/crates/zkwasm/src/circuits/jtable/assign.rs:52:9:
+assertion failed: INHERITED_FRAME_TABLE_ENTRIES < capability
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+function_timing function=assign_bit_table elapsed_us=3742
+··················End:     Assign bit table ........................................3.757ms
+function_timing function=assign_mtable elapsed_us=466
+················End:     Assign mtable .............................................470.597µs
+function_timing function=assign_external_host_call_table elapsed_us=3685
+··············End:     Assign external host call table .............................4.262ms
+function_timing function=init_foreign_table_index elapsed_us=3822
+············End:     Init foreign table index ......................................3.862ms
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=7004
+··········End:     etable.assign_padding_and_post_initialization_state .............7.019ms
+function_timing function=assign_etable elapsed_us=8825
+········End:     Assign etable .....................................................8.829ms
+function_timing function=assign_post_image_table_chip elapsed_us=10395
+······End:     Assign post image table chip ........................................10.422ms
+function_timing function=assign_pre_image_table_chip elapsed_us=17977
+····End:     Assign pre image table chip ...........................................18.007ms
+Command exited with non-zero status 101
+setup K=14 name=flexe-unsafe-lowk-norange-k14 elapsed=0:01.56 maxrss_kb=43416

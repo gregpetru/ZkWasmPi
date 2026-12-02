@@ -1,0 +1,35 @@
+
+error[E0599]: no method named `store` found for reference `&VerifyingKey<halo2_proofs::pairing_bn256::bn256::G1Affine>` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:200:23
+    |
+200 |     other_pk.get_vk().store(&mut create("increment-two.vkey.bin")).unwrap();
+    |                       ^^^^^ method not found in `&VerifyingKey<G1Affine>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+5   + use halo2_proofs::helpers::Serializable;
+    |
+
+error[E0283]: type annotations needed for `ParamsVerifier<E>`
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:225:9
+    |
+225 |     let pv = params.verifier(0).map_err(|e| format!("params: {e:?}"))?;
+    |         ^^          -------- type must be known at this point
+    |
+    = note: cannot satisfy `_: Engine`
+    = help: the trait `Engine` is implemented for `Bn256`
+note: required by a bound in `Params::<C>::verifier`
+   --> /home/debian/.cargo/git/checkouts/halo2-gpu-specific-4d08aed75011eb52/f2aa4f2/halo2_proofs/src/poly/commitment.rs:297:24
+    |
+297 |     pub fn verifier<E: Engine<G1Affine = C>>(
+    |                        ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Params::<C>::verifier`
+help: consider giving `pv` an explicit type, where the type for type parameter `E` is specified
+    |
+225 |     let pv: ParamsVerifier<E> = params.verifier(0).map_err(|e| format!("params: {e:?}"))?;
+    |           +++++++++++++++++++
+
+Some errors have detailed explanations: E0283, E0599.
+For more information about an error, try `rustc --explain E0283`.
+warning: `low-k-state-component` (test "continuation_banked_state") generated 1 warning
+error: could not compile `low-k-state-component` (test "continuation_banked_state") due to 4 previous errors; 1 warning emitted

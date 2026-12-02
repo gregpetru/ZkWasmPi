@@ -1,0 +1,90 @@
+   Compiling libc v0.2.171
+   Compiling bitvec v1.0.1
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ff v0.12.1
+   Compiling group v0.12.1
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling pairing v0.22.0
+   Compiling bls12_381 v0.7.0 (https://github.com/lanbones/bls12_381.git#31fcd53a)
+   Compiling num-bigint v0.4.6
+   Compiling syn v1.0.109
+   Compiling pairing_bn256 v0.1.1 (https://github.com/lanbones/pairing#30b052f2)
+   Compiling serde v1.0.219
+   Compiling halo2_proofs v0.1.0-beta.1 (https://github.com/DelphinusLab/halo2-gpu-specific.git?tag=stable-logup-shuffle-v1.0.1#f2aa4f26)
+   Compiling num-rational v0.4.2
+   Compiling serde_json v1.0.140
+   Compiling either v1.15.0
+   Compiling rayon v1.10.0
+   Compiling num v0.4.3
+   Compiling num-derive v0.3.3
+   Compiling ark-std v0.4.0
+   Compiling memchr v2.7.4
+   Compiling log v0.4.27
+   Compiling low-k-state-component v0.0.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/component)
+warning: unused import: `arithmetic::FieldExt`
+  --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:10:5
+   |
+10 |     arithmetic::FieldExt,
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+error[E0599]: no method named `get_domain` found for reference `&ProvingKey<halo2_proofs::pairing_bn256::bn256::G1Affine>` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:185:23
+    |
+185 |         let poly = pk.get_domain().lagrange_from_vec(state[bank].clone());
+    |                       ^^^^^^^^^^ method not found in `&ProvingKey<G1Affine>`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+185 |         let poly = pk.vk.get_domain().lagrange_from_vec(state[bank].clone());
+    |                       +++
+
+error[E0599]: no method named `store` found for reference `&VerifyingKey<halo2_proofs::pairing_bn256::bn256::G1Affine>` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:199:17
+    |
+199 |     pk.get_vk().store(&mut create("increment-one.vkey.bin")).unwrap();
+    |                 ^^^^^ method not found in `&VerifyingKey<G1Affine>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+5   + use halo2_proofs::helpers::Serializable;
+    |
+
+error[E0599]: no method named `store` found for reference `&VerifyingKey<halo2_proofs::pairing_bn256::bn256::G1Affine>` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:200:23
+    |
+200 |     other_pk.get_vk().store(&mut create("increment-two.vkey.bin")).unwrap();
+    |                       ^^^^^ method not found in `&VerifyingKey<G1Affine>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+5   + use halo2_proofs::helpers::Serializable;
+    |
+
+error[E0283]: type annotations needed for `ParamsVerifier<E>`
+   --> ../engine/crates/zkwasm/tests/continuation_banked_state.rs:225:9
+    |
+225 |     let pv = params.verifier(0).map_err(|e| format!("params: {e:?}"))?;
+    |         ^^          -------- type must be known at this point
+    |
+    = note: cannot satisfy `_: Engine`
+    = help: the trait `Engine` is implemented for `Bn256`
+note: required by a bound in `Params::<C>::verifier`
+   --> /home/debian/.cargo/git/checkouts/halo2-gpu-specific-4d08aed75011eb52/f2aa4f2/halo2_proofs/src/poly/commitment.rs:297:24
+    |
+297 |     pub fn verifier<E: Engine<G1Affine = C>>(
+    |                        ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Params::<C>::verifier`
+help: consider giving `pv` an explicit type, where the type for type parameter `E` is specified
+    |
+225 |     let pv: ParamsVerifier<E> = params.verifier(0).map_err(|e| format!("params: {e:?}"))?;
+    |           +++++++++++++++++++
+
+Some errors have detailed explanations: E0283, E0599.
+For more information about an error, try `rustc --explain E0283`.
+warning: `low-k-state-component` (test "continuation_banked_state") generated 1 warning
+error: could not compile `low-k-state-component` (test "continuation_banked_state") due to 4 previous errors; 1 warning emitted

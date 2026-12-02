@@ -1,0 +1,37 @@
+   Compiling low-k-state-component v0.0.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/component)
+error[E0599]: no method named `invert` found for struct `halo2_proofs::pairing_bn256::bn256::Fr` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_lookup.rs:233:53
+    |
+233 |     fractional.queries[0].selected[0] = Fr::from(2).invert().unwrap();
+    |                                                     ^^^^^^ method not found in `Fr`
+    |
+   ::: /home/debian/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ff-0.12.1/src/lib.rs:102:8
+    |
+102 |     fn invert(&self) -> CtOption<Self>;
+    |        ------ the method is available for `halo2_proofs::pairing_bn256::bn256::Fr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+5   + use halo2_proofs::arithmetic::Field;
+    |
+
+error[E0599]: no method named `invert` found for struct `halo2_proofs::pairing_bn256::bn256::Fr` in the current scope
+   --> ../engine/crates/zkwasm/tests/continuation_banked_lookup.rs:234:53
+    |
+234 |     fractional.queries[0].selected[1] = Fr::from(2).invert().unwrap();
+    |                                                     ^^^^^^ method not found in `Fr`
+    |
+   ::: /home/debian/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ff-0.12.1/src/lib.rs:102:8
+    |
+102 |     fn invert(&self) -> CtOption<Self>;
+    |        ------ the method is available for `halo2_proofs::pairing_bn256::bn256::Fr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+5   + use halo2_proofs::arithmetic::Field;
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `low-k-state-component` (test "continuation_banked_lookup") due to 2 previous errors

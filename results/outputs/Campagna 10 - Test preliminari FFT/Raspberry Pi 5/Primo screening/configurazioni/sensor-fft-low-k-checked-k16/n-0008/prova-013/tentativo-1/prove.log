@@ -1,0 +1,267 @@
+[1/8] Load image...
+phase_timing phase=io.read_wasm elapsed_ms=0
+phase_timing phase=integrity.check_wasm_md5 elapsed_ms=0
+phase_timing phase=wasm.parse_module elapsed_ms=0
+phase_timing phase=prove.load_image elapsed_ms=0
+[2/8] Load params...
+phase_timing phase=io.read_params elapsed_ms=1
+phase_timing phase=integrity.check_params_md5 elapsed_ms=11
+phase_timing phase=halo2.deserialize_params elapsed_ms=1770
+phase_timing phase=prove.load_params elapsed_ms=1783
+[3/8] Executing...
+phase_timing phase=prove.compile_wasm_runtime elapsed_ms=0
+phase_timing phase=prove.execute_wasm elapsed_ms=0
+total guest instructions used 3054
+total host api used {}
+phase_timing phase=prove.finalize_execution_tables elapsed_ms=0
+[4/8] Context output is not specified. Skip writing context output...
+phase_timing phase=prove.write_context elapsed_ms=0
+[5/8] Writing traces to "/home/debian/zkwasm-bench/campaigns/fft-low-k-checked-8to4096-20x-20261025-v1/pi5/runs/n8-k16/r013/proof/traces"...
+phase_timing phase=prove.write_traces elapsed_ms=0
+[6/8] Build circuit(s)...
+phase_timing phase=prove.build_public_instances elapsed_ms=0
+[7/8] Creating proof(s)...
+phase_timing phase=io.read_circuit_data elapsed_ms=15
+phase_timing phase=integrity.check_circuit_data_md5 elapsed_ms=139
+phase_timing phase=halo2.deserialize_circuit_data elapsed_ms=42
+Start:   compress selectors ...
+End:     compress selectors ... ....................................................730.150µs
+Start:   fixed polys ...
+End:     fixed polys ... ...........................................................574.768ms
+Start:   build pk time...
+··Start:   prepare delta_omegas
+··End:     prepare delta_omegas ....................................................39.103ms
+··Start:   prepare permutations
+··End:     prepare permutations ....................................................28.721ms
+··Start:   prepare poly
+··End:     prepare poly ............................................................426.621ms
+End:     build pk time... ..........................................................4.586s
+Start:   l poly
+End:     l poly ....................................................................809.345ms
+Start:   prepare ev
+End:     prepare ev ................................................................495.602ms
+phase_timing phase=halo2.into_proving_key elapsed_ms=11028
+phase_timing phase=prove.load_proving_key elapsed_ms=11226
+Start:   creating proof ...
+··Start:   instance
+··End:     instance ................................................................295.390ms
+··Start:   advice
+····Start:   prepare collection
+circuit_shape advice_columns=120 instance_columns=1 gates=264 gate_polys=632 gate_queried_cells=3209 advice_queries=434 instance_queries=2 fixed_queries=19 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=10 lookup_tracer_input_sets=19 lookup_tracer_input_exprs=40 lookup_tracer_table_exprs=25 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=31 shuffle_tracer_exprs=62 range_check_rels=31 permutation_columns=20 degree=6 blinding_factors=13
+······Start:   synthesize
+········Start:   Prepare assignment
+circuit_capacity k=16 domain_rows=65536 max_available_rows=65138 event_entries=16032 maximal_pages=7 instruction_entries=680 br_entries=9
+··········Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=1
+··········End:     Prepare image table assigner ....................................2.723µs
+··········Start:   Prepare mtable
+trace_summary k=16 is_last_slice=true event_entries=3054 event_capacity=16032 event_padding_entries=12978 event_padding_ratio_ppm=809505 max_available_rows=65138 mtable_entries=6384 memory_writing_entries=2891 raw_memory_ops=6364 raw_read_ops=3493 raw_write_ops=2871 mtable_read_entries=3493 mtable_write_entries=2871 mtable_init_entries=20 mtable_stack_entries=6120 mtable_heap_entries=260 mtable_global_entries=4 init_memory_pages=4 last_allocated_memory_pages=4 max_allocated_memory_pages=4 max_memory_pages=4 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=3054 padded_entries=16032 rows_per_entry=4 live_rows=12216 padded_rows=64128 padding_rows=51912
+row_usage table=mtable logical_entries=6384 max_available_rows=65138 estimated_padding_rows=58754
+trace_opcode opcode=bin events=429 raw_memory_ops=1287 raw_read_ops=858 raw_write_ops=429
+trace_opcode opcode=binbit events=29 raw_memory_ops=87 raw_read_ops=58 raw_write_ops=29
+trace_opcode opcode=binshift events=181 raw_memory_ops=543 raw_read_ops=362 raw_write_ops=181
+trace_opcode opcode=br events=51 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+trace_opcode opcode=brif events=109 raw_memory_ops=109 raw_read_ops=109 raw_write_ops=0
+trace_opcode opcode=brtable events=3 raw_memory_ops=3 raw_read_ops=3 raw_write_ops=0
+trace_opcode opcode=call events=8 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+trace_opcode opcode=const events=532 raw_memory_ops=532 raw_read_ops=0 raw_write_ops=532
+trace_opcode opcode=conversion events=4 raw_memory_ops=8 raw_read_ops=4 raw_write_ops=4
+trace_opcode opcode=foreignpluginstart events=17 raw_memory_ops=29 raw_read_ops=17 raw_write_ops=12
+trace_opcode opcode=globalget events=1 raw_memory_ops=2 raw_read_ops=1 raw_write_ops=1
+trace_opcode opcode=globalset events=2 raw_memory_ops=4 raw_read_ops=2 raw_write_ops=2
+trace_opcode opcode=load events=75 raw_memory_ops=225 raw_read_ops=150 raw_write_ops=75
+trace_opcode opcode=localget events=891 raw_memory_ops=1782 raw_read_ops=891 raw_write_ops=891
+trace_opcode opcode=localset events=271 raw_memory_ops=542 raw_read_ops=271 raw_write_ops=271
+trace_opcode opcode=localtee events=219 raw_memory_ops=438 raw_read_ops=219 raw_write_ops=219
+trace_opcode opcode=rel events=103 raw_memory_ops=309 raw_read_ops=206 raw_write_ops=103
+trace_opcode opcode=return events=9 raw_memory_ops=4 raw_read_ops=2 raw_write_ops=2
+trace_opcode opcode=select events=27 raw_memory_ops=108 raw_read_ops=81 raw_write_ops=27
+trace_opcode opcode=store events=83 raw_memory_ops=332 raw_read_ops=249 raw_write_ops=83
+trace_opcode opcode=test events=10 raw_memory_ops=20 raw_read_ops=10 raw_write_ops=10
+function_timing function=prepare_mtable elapsed_us=2331
+··········End:     Prepare mtable ..................................................2.333ms
+··········Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=700
+··········End:     Prepare memory info for etable ..................................715.373µs
+········End:     Prepare assignment ................................................3.084ms
+function_timing function=circuit.prepare_assignment elapsed_us=3090
+········Start:   Assign
+··········Start:   Assign etable
+············Start:   etable.init
+··········Start:   Init range chip
+··········Start:   Init foreign table index
+function_timing function=etable.init elapsed_us=93
+················End:     etable.init ...............................................95.926µs
+················Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=7
+················End:     etable.assign_pre_initialization_state ....................8.611µs
+················Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=0
+················End:     etable.assign_rest_ops_first_step .........................2.111µs
+················Start:   etable.compute_rest_mops_and_jops
+function_timing function=init_foreign_table_index elapsed_us=56
+················End:     Init foreign table index ..................................58.204µs
+················Start:   Assign bit table
+function_timing function=init_range_chip elapsed_us=118
+················End:     Init range chip ...........................................120.722µs
+················Start:   Assign external host call table
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=116
+················End:     etable.compute_rest_mops_and_jops .........................117.945µs
+················Start:   etable.assign_entries
+function_timing function=assign_external_host_call_table elapsed_us=110
+················End:     Assign external host call table ...........................111.889µs
+················Start:   Assign context cont chip
+function_timing function=assign_context_cont_chip elapsed_us=0
+················End:     Assign context cont chip ..................................1.870µs
+················Start:   Assign pre image table chip
+function_timing function=assign_bit_table elapsed_us=664
+················End:     Assign bit table ..........................................666.539µs
+················Start:   Assign post image table chip
+··················Start:   Assign frame table
+function_timing function=assign_frame_table elapsed_us=602
+··················End:     Assign frame table ......................................604.965µs
+··················Start:   Assign mtable
+function_timing function=assign_mtable elapsed_us=20547
+··················End:     Assign mtable ...........................................20.577ms
+function_timing function=assign_post_image_table_chip elapsed_us=30307
+················End:     Assign post image table chip ..............................30.349ms
+function_timing function=assign_pre_image_table_chip elapsed_us=38023
+opcode_timing opcode=bin calls=429 total_ns=9889497 max_ns=4049586 avg_ns=23052
+opcode_timing opcode=binbit calls=29 total_ns=182557 max_ns=7963 avg_ns=6295
+opcode_timing opcode=binshift calls=181 total_ns=3801460 max_ns=29649 avg_ns=21002
+opcode_timing opcode=br calls=51 total_ns=59634 max_ns=3333 avg_ns=1169
+opcode_timing opcode=brif calls=109 total_ns=1575392 max_ns=61426 avg_ns=14453
+··············End:     Assign pre image table chip .................................38.068ms
+opcode_timing opcode=brtable calls=3 total_ns=42259 max_ns=14333 avg_ns=14086
+opcode_timing opcode=call calls=8 total_ns=20406 max_ns=4185 avg_ns=2550
+opcode_timing opcode=const calls=532 total_ns=1764922 max_ns=7407 avg_ns=3317
+opcode_timing opcode=conversion calls=4 total_ns=56945 max_ns=15704 avg_ns=14236
+opcode_timing opcode=foreignpluginstart calls=17 total_ns=92724 max_ns=6555 avg_ns=5454
+opcode_timing opcode=globalget calls=1 total_ns=6889 max_ns=6889 avg_ns=6889
+opcode_timing opcode=globalset calls=2 total_ns=12648 max_ns=6722 avg_ns=6324
+opcode_timing opcode=load calls=75 total_ns=1689686 max_ns=49871 avg_ns=22529
+opcode_timing opcode=localget calls=891 total_ns=5388740 max_ns=37297 avg_ns=6047
+opcode_timing opcode=localset calls=271 total_ns=1610139 max_ns=7963 avg_ns=5941
+opcode_timing opcode=localtee calls=219 total_ns=1358961 max_ns=21963 avg_ns=6205
+opcode_timing opcode=rel calls=103 total_ns=4978309 max_ns=81852 avg_ns=48333
+opcode_timing opcode=return calls=9 total_ns=34576 max_ns=7945 avg_ns=3841
+opcode_timing opcode=select calls=27 total_ns=582833 max_ns=71629 avg_ns=21586
+opcode_timing opcode=store calls=83 total_ns=2043131 max_ns=31833 avg_ns=24616
+opcode_timing opcode=test calls=10 total_ns=491299 max_ns=61408 avg_ns=49129
+function_timing function=etable.assign_entries elapsed_us=38211
+············End:     etable.assign_entries .........................................38.212ms
+············Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=78504
+············End:     etable.assign_padding_and_post_initialization_state ...........78.539ms
+function_timing function=assign_etable elapsed_us=117038
+··········End:     Assign etable ...................................................117.040ms
+········End:     Assign ............................................................117.374ms
+function_timing function=circuit.assign_all_chips elapsed_us=117385
+········Start:   permutation
+········End:     permutation .......................................................1.778µs
+function_timing function=circuit.constrain_permutations elapsed_us=8
+······End:     synthesize ..........................................................120.532ms
+······Start:   synthesize sort range check col
+········Start:   sort range check
+········End:     sort range check ..................................................28.205ms
+······End:     synthesize sort range check col .....................................29.103ms
+····End:     prepare collection ....................................................194.233ms
+····Start:   rng
+····End:     rng ...................................................................269.260µs
+····Start:   commit_lagrange
+····End:     commit_lagrange .......................................................716.646ms
+····Start:   advice_commitments_projective
+····End:     advice_commitments_projective .........................................147.945µs
+··End:     advice ..................................................................926.624ms
+··Start:   lookups 10, sets=[1, 1, 2, 1, 1, 1, 1, 1, 4, 2]
+····Start:   lookup table sort
+····End:     lookup table sort .....................................................10.683ms
+····Start:   lookup construct m(X) values
+····End:     lookup construct m(X) values cache ratio:99%...........................9.883ms
+····Start:   lookup table sort
+······Start:   lookup table sort
+········Start:   lookup table sort
+········End:     lookup table sort .................................................11.151ms
+········Start:   lookup construct m(X) values
+········End:     lookup table sort .................................................74.430ms
+········Start:   lookup construct m(X) values
+········End:     lookup table sort .................................................74.499ms
+········Start:   lookup construct m(X) values
+········End:     lookup construct m(X) values cache ratio:99%.......................9.860ms
+······End:     lookup construct m(X) values cache ratio:99%.........................11.824ms
+····End:     lookup construct m(X) values cache ratio:99%...........................65.667ms
+····Start:   lookup table sort
+······Start:   lookup table sort
+········Start:   lookup table sort
+········End:     lookup table sort .................................................12.788ms
+········Start:   lookup construct m(X) values
+··········Start:   lookup table sort
+··········End:     lookup construct m(X) values cache ratio:96%.....................52.461ms
+··········Start:   lookup table sort
+··········End:     lookup table sort ...............................................28.226ms
+··········Start:   lookup construct m(X) values
+··········End:     lookup table sort ...............................................67.440ms
+··········Start:   lookup construct m(X) values
+··········End:     lookup construct m(X) values cache ratio:99%.....................8.728ms
+········End:     lookup construct m(X) values cache ratio:99%.......................8.681ms
+······End:     lookup table sort ...................................................162.871ms
+······Start:   lookup construct m(X) values
+······End:     lookup table sort ...................................................165.714ms
+······Start:   lookup construct m(X) values
+······End:     lookup construct m(X) values cache ratio:99%.........................9.953ms
+······Start:   lookup table sort
+······End:     lookup construct m(X) values cache ratio:82%.........................43.480ms
+····End:     lookup table sort .....................................................4.705ms
+····Start:   lookup construct m(X) values
+····End:     lookup construct m(X) values cache ratio:99%...........................10.818ms
+··End:     lookups 10, sets=[1, 1, 2, 1, 1, 1, 1, 1, 4, 2] .........................399.536ms
+··Start:   total shuffles 8, groups:[4, 4, 4, 4, 4, 4, 4, 3]
+··End:     total shuffles 8, groups:[4, 4, 4, 4, 4, 4, 4, 3] .......................41.407ms
+··Start:   lookups commit product
+··End:     lookups commit product ..................................................535.522ms
+··Start:   lookups add blinding value
+··End:     lookups add blinding value ..............................................778.761µs
+··Start:   lookups msm and fft
+··End:     lookups msm and fft .....................................................9.309s
+··Start:   shuffles commit product
+··End:     shuffles commit product .................................................188.290ms
+··Start:   shuffles add blinding value
+··End:     shuffles add blinding value .............................................394.668µs
+··Start:   shuffles msm and fft
+··End:     shuffles msm and fft ....................................................4.772s
+··Start:   permutation commit
+··End:     permutation commit ......................................................4.126s
+··Start:   vanishing commit
+··End:     vanishing commit ........................................................602.389ms
+··Start:   h_poly
+····Start:   lagrange_to_coeff_st
+····End:     lagrange_to_coeff_st ..................................................2.460s
+····Start:   expressions
+····End:     expressions ...........................................................191.534s
+····Start:   permutations
+····End:     permutations ..........................................................1.690s
+····Start:   eval_h_lookups
+····End:     eval_h_lookups ........................................................7.849s
+····Start:   eval_h_shuffles
+····End:     eval_h_shuffles .......................................................3.003s
+··End:     h_poly ..................................................................235.791s
+··Start:   vanishing construct
+··End:     vanishing construct .....................................................3.211s
+··Start:   eval poly
+··End:     eval poly ...............................................................957.111ms
+··Start:   eval poly vanishing
+··End:     eval poly vanishing .....................................................14.681ms
+··Start:   eval poly permutation
+··End:     eval poly permutation ...................................................72.568ms
+··Start:   eval poly lookups
+··End:     eval poly lookups .......................................................99.831ms
+··Start:   eval poly shuffles
+··End:     eval poly shuffles ......................................................33.515ms
+··Start:   multi open
+··End:     multi open ..............................................................4.944s
+End:     creating proof ... ........................................................267.407s
+phase_timing phase=prove.create_proof elapsed_ms=267408
+phase_timing phase=prove.save_proof elapsed_ms=0
+[8/8] Saving proof load info to "/home/debian/zkwasm-bench/campaigns/fft-low-k-checked-8to4096-20x-20261025-v1/pi5/runs/n8-k16/r013/proof/sensor-fft-low-k-checked-k16.loadinfo.json"...
+phase_timing phase=prove.save_loadinfo elapsed_ms=0

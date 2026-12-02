@@ -1,0 +1,30 @@
+[package]
+name = "specs"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+lazy_static = "1.4.0"
+num-bigint = { version = "0.4", features = ["rand", "serde"] }
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+strum = "0.24.1"
+strum_macros = "0.24.1"
+bincode.workspace = true
+cfg-if.workspace = true
+halo2_proofs.workspace = true
+hex = "0.4.3"
+num-traits.workspace = true
+parity-wasm.workspace = true
+rayon.workspace = true
+static_assertions.workspace = true
+
+[features]
+default = []
+cuda = ["halo2_proofs/cuda"]
+continuation = []
+banked-continuation = ["continuation"]
+low-k-capacity = []
+unsafe-low-k = []

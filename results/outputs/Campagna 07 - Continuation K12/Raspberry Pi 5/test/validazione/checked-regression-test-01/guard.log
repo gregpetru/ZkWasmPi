@@ -1,0 +1,146 @@
+   Compiling specs v0.1.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/specs)
+   Compiling wasmi v0.11.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/third-party/wasmi)
+   Compiling delphinus-zkwasm v0.1.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm)
+error: low-k-checked currently supports only single-slice, non-continuation proofs
+ --> crates/zkwasm/src/lib.rs:8:1
+  |
+8 | compile_error!("low-k-checked currently supports only single-slice, non-continuation proofs");
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0432]: unresolved import `crate::circuits::config`
+ --> crates/zkwasm/src/test/test_rlp_slice.rs:1:22
+  |
+1 | use crate::circuits::config::MIN_K;
+  |                      ^^^^^^ could not find `config` in `circuits`
+
+error[E0432]: unresolved import `specs::TraceBackend`
+ --> crates/zkwasm/src/test/test_rlp_slice.rs:9:5
+  |
+9 | use specs::TraceBackend;
+  |     ^^^^^^^------------
+  |     |      |
+  |     |      help: a similar name exists in the module: `SliceBackend`
+  |     no `TraceBackend` in the root
+
+error[E0107]: struct takes 0 generic arguments but 3 generic arguments were supplied
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:151:18
+    |
+151 |     let loader = ZkWasmLoader::<Bn256, _, DefaultHostEnvBuilder>::new(18, wasm, vec![])?;
+    |                  ^^^^^^^^^^^^----------------------------------- help: remove these generics
+    |                  |
+    |                  expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> crates/zkwasm/src/loader/mod.rs:36:12
+    |
+36  | pub struct ZkWasmLoader {
+    |            ^^^^^^^^^^^^
+
+error[E0061]: this function takes 2 arguments but 3 arguments were supplied
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:151:18
+    |
+151 |     let loader = ZkWasmLoader::<Bn256, _, DefaultHostEnvBuilder>::new(18, wasm, vec![])?;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^           ------ unexpected argument of type `Vec<_>`
+    |
+note: expected `HostEnv`, found `Vec<u8>`
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:151:75
+    |
+151 |     let loader = ZkWasmLoader::<Bn256, _, DefaultHostEnvBuilder>::new(18, wasm, vec![])?;
+    |                                                                           ^^^^
+    = note: expected struct `HostEnv`
+               found struct `Vec<u8>`
+note: associated function defined here
+   --> crates/zkwasm/src/loader/mod.rs:101:12
+    |
+101 |     pub fn new(k: u32, env: HostEnv) -> Result<Self> {
+    |            ^^^ ------  ------------
+help: remove the extra argument
+    |
+151 -     let loader = ZkWasmLoader::<Bn256, _, DefaultHostEnvBuilder>::new(18, wasm, vec![])?;
+151 +     let loader = ZkWasmLoader::<Bn256, _, DefaultHostEnvBuilder>::new(18, /* HostEnv */)?;
+    |
+
+error[E0560]: struct `ExecutionArg` has no field named `context_outputs`
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:158:13
+    |
+158 |             context_outputs: ContextOutput::default(),
+    |             ^^^^^^^^^^^^^^^ `ExecutionArg` does not have this field
+    |
+    = note: available fields are: `indexed_witness`, `tree_db`
+
+error[E0599]: no function or associated item named `default` found for struct `ContextOutput` in the current scope
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:158:45
+    |
+158 |             context_outputs: ContextOutput::default(),
+    |                                             ^^^^^^^ function or associated item not found in `ContextOutput`
+    |
+   ::: crates/zkwasm/src/foreign/context/mod.rs:17:1
+    |
+17  | pub struct ContextOutput(pub Vec<u64>);
+    | ------------------------ function or associated item `default` not found for this struct
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `default`, perhaps you need to implement one of them:
+            candidate #1: `Default`
+            candidate #2: `tinyvec::array::Array`
+
+error[E0061]: this method takes 2 arguments but 4 arguments were supplied
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:153:35
+    |
+153 |     let execution_result = loader.run(
+    |                                   ^^^
+...
+161 |         false,
+    |         ----- unexpected argument of type `bool`
+162 |         TraceBackend::Memory,
+    |         -------------------- unexpected argument
+    |
+note: expected `CompiledImage<NotStartedModuleRef<'_>>`, found `ExecutionArg`
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:154:9
+    |
+154 | /         ExecutionArg {
+155 | |             public_inputs,
+156 | |             private_inputs,
+157 | |             context_inputs: vec![],
+158 | |             context_outputs: ContextOutput::default(),
+159 | |         },
+    | |_________^
+    = note: expected struct `CompiledImage<NotStartedModuleRef<'_>>`
+               found struct `ExecutionArg`
+note: expected `&mut dyn WasmiMonitor`, found `()`
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:160:9
+    |
+160 |         (),
+    |         ^^
+    = note: expected mutable reference `&mut dyn WasmiMonitor`
+                       found unit type `()`
+note: method defined here
+   --> crates/zkwasm/src/loader/mod.rs:118:12
+    |
+118 |     pub fn run(
+    |            ^^^
+119 |         self,
+120 |         compiled_module: CompiledImage<NotStartedModuleRef<'_>>,
+    |         -------------------------------------------------------
+121 |         monitor: &mut dyn WasmiMonitor,
+    |         ------------------------------
+help: remove the extra arguments
+    |
+154 ~         /* CompiledImage<NotStartedModuleRef<'_>> */,
+155 ~         /* &mut dyn WasmiMonitor */,
+    |
+
+error[E0599]: no method named `slice` found for struct `ZkWasmLoader` in the current scope
+   --> crates/zkwasm/src/test/test_rlp_slice.rs:166:25
+    |
+166 |     let slices = loader.slice(execution_result).into_iter();
+    |                         ^^^^^ method not found in `ZkWasmLoader`
+    |
+   ::: crates/zkwasm/src/loader/mod.rs:36:1
+    |
+36  | pub struct ZkWasmLoader {
+    | ----------------------- method `slice` not found for this struct
+
+Some errors have detailed explanations: E0061, E0107, E0432, E0560, E0599.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `delphinus-zkwasm` (lib test) due to 9 previous errors

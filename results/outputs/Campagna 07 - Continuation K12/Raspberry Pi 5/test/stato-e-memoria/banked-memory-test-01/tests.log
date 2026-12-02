@@ -1,0 +1,24 @@
+   Compiling low-k-state-component v0.0.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/component)
+    Finished release [optimized] target(s) in 1m 03s
+     Running ../engine/crates/zkwasm/tests/continuation_banked_memory.rs (/home/debian/zkwasm-bench/experiments/low-k-continuation/target/release/deps/continuation_banked_memory-ae1012fdff8c4ab6)
+
+running 5 tests
+test preserves_state_and_binds_writes_across_all_banks_and_locations ... BANKED_MEMORY_COMPONENT_ONLY k=12 banks=5 words=10240 advice=31 fixed=18 usable=4090 degree=6 lookups=1
+ok
+test real_three_proof_chain_and_cryptographic_invalid_witness_rejection ... BANKED_MEMORY_COMPONENT_ONLY rejected=unchanged_cell cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=missing_update cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=duplicate_write cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=missing_write cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=address_alias cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=nonboolean_update cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=forged_count cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=padding cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY rejected=wrong_post cryptographic=true
+BANKED_MEMORY_COMPONENT_ONLY chain=passed preservation_slice=passed invalid_witnesses=9_rejected shape=stable
+ok
+test rejects_omissions_duplicates_aliases_padding_counts_and_unbound_writes ... ok
+test rejects_out_of_bounds_and_forged_finalized_flags ... ok
+test saved_banked_memory_artifacts_replay ... ignored, requires COMPONENT_REPLAY_DIR from matching banked-memory run
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 27.67s
+

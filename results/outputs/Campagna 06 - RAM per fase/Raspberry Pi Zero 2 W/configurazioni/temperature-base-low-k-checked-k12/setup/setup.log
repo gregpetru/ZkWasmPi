@@ -1,0 +1,300 @@
+[1/5] Found existing params at "/home/debian/zkwasm-bench/params/deterministic-v1/K12.params". Using it instead of building a new one...
+phase_timing phase=setup.read_params elapsed_ms=410
+[2/5] Compiling...
+phase_timing phase=setup.compile_wasm_runtime elapsed_ms=12
+phase_timing phase=setup.finalize_compilation_table elapsed_ms=0
+[3/5] Building circuit data...
+circuit_shape advice_columns=120 instance_columns=1 gates=264 gate_polys=632 gate_queried_cells=3209 advice_queries=434 instance_queries=2 fixed_queries=19 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=10 lookup_tracer_input_sets=19 lookup_tracer_input_exprs=40 lookup_tracer_table_exprs=25 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=31 shuffle_tracer_exprs=62 range_check_rels=31 permutation_columns=20 degree=6 blinding_factors=13
+Start:   Prepare assignment
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=0 instruction_entries=126 br_entries=1
+··Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=13
+··End:     Prepare image table assigner ............................................26.511µs
+··Start:   Prepare mtable
+trace_summary k=12 is_last_slice=true event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=53
+··End:     Prepare mtable ..........................................................62.500µs
+··Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=8
+··End:     Prepare memory info for etable ..........................................18.334µs
+End:     Prepare assignment ........................................................375.209µs
+function_timing function=circuit.prepare_assignment elapsed_us=535
+Start:   Assign
+··Start:   Init foreign table index
+function_timing function=init_foreign_table_index elapsed_us=925
+··End:     Init foreign table index ................................................941.355µs
+··Start:   Assign external host call table
+function_timing function=assign_external_host_call_table elapsed_us=1509
+··End:     Assign external host call table .........................................1.518ms
+··Start:   Assign etable
+····Start:   etable.init
+function_timing function=etable.init elapsed_us=324
+····End:     etable.init ...........................................................355.886µs
+····Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=52
+····End:     etable.assign_pre_initialization_state ................................63.229µs
+····Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=6
+····End:     etable.assign_rest_ops_first_step .....................................16.667µs
+····Start:   etable.compute_rest_mops_and_jops
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=2
+····End:     etable.compute_rest_mops_and_jops .....................................11.355µs
+····Start:   etable.assign_entries
+······Start:   Assign context cont chip
+······Start:   Init range chip
+function_timing function=assign_context_cont_chip elapsed_us=8
+········End:     Assign context cont chip ..........................................27.969µs
+········Start:   Assign pre image table chip
+······Start:   Assign bit table
+function_timing function=etable.assign_entries elapsed_us=8976
+··········End:     etable.assign_entries ...........................................9.111ms
+··········Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=init_range_chip elapsed_us=7461
+function_timing function=assign_bit_table elapsed_us=7407
+··········End:     Init range chip .................................................7.535ms
+········End:     Assign bit table ..................................................7.431ms
+········Start:   Assign frame table
+········Start:   Assign post image table chip
+function_timing function=assign_frame_table elapsed_us=1418
+··········End:     Assign frame table ..............................................1.479ms
+··········Start:   Assign mtable
+function_timing function=assign_mtable elapsed_us=399
+··········End:     Assign mtable ...................................................410.469µs
+function_timing function=assign_pre_image_table_chip elapsed_us=10159
+········End:     Assign pre image table chip .......................................10.175ms
+function_timing function=assign_post_image_table_chip elapsed_us=3986
+······End:     Assign post image table chip ........................................4.002ms
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=20682
+····End:     etable.assign_padding_and_post_initialization_state ...................20.721ms
+function_timing function=assign_etable elapsed_us=30581
+··End:     Assign etable ...........................................................30.592ms
+End:     Assign ....................................................................42.193ms
+function_timing function=circuit.assign_all_chips elapsed_us=42238
+Start:   permutation
+End:     permutation ...............................................................70.938µs
+function_timing function=circuit.constrain_permutations elapsed_us=108
+Start:   Prepare assignment
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=0 instruction_entries=126 br_entries=1
+··Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=6
+··End:     Prepare image table assigner ............................................17.292µs
+··Start:   Prepare mtable
+trace_summary k=12 is_last_slice=true event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=50
+··End:     Prepare mtable ..........................................................59.531µs
+··Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=8
+··End:     Prepare memory info for etable ..........................................17.083µs
+End:     Prepare assignment ........................................................237.917µs
+function_timing function=circuit.prepare_assignment elapsed_us=305
+Start:   Assign
+··Start:   Init foreign table index
+··Start:   Assign etable
+······Start:   etable.init
+····Start:   Init range chip
+········Start:   Assign bit table
+function_timing function=etable.init elapsed_us=2284
+··········End:     etable.init .....................................................2.329ms
+··········Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=24
+··········End:     etable.assign_pre_initialization_state ..........................35.208µs
+··········Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=4
+··········End:     etable.assign_rest_ops_first_step ...............................14.114µs
+··········Start:   etable.compute_rest_mops_and_jops
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=2
+··········End:     etable.compute_rest_mops_and_jops ...............................11.719µs
+··········Start:   etable.assign_entries
+function_timing function=etable.assign_entries elapsed_us=64
+··········End:     etable.assign_entries ...........................................76.979µs
+··········Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=init_foreign_table_index elapsed_us=7493
+··········End:     Init foreign table index ........................................7.551ms
+··········Start:   Assign external host call table
+function_timing function=init_range_chip elapsed_us=11636
+··········End:     Init range chip .................................................11.669ms
+··········Start:   Assign context cont chip
+function_timing function=assign_context_cont_chip elapsed_us=4
+··········End:     Assign context cont chip ........................................14.219µs
+··········Start:   Assign pre image table chip
+function_timing function=assign_bit_table elapsed_us=11835
+··········End:     Assign bit table ................................................11.852ms
+··········Start:   Assign post image table chip
+function_timing function=assign_external_host_call_table elapsed_us=6122
+··········End:     Assign external host call table .................................6.151ms
+··········Start:   Assign frame table
+function_timing function=assign_frame_table elapsed_us=760
+··········End:     Assign frame table ..............................................774.897µs
+··········Start:   Assign mtable
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=11952
+··········End:     etable.assign_padding_and_post_initialization_state .............11.969ms
+function_timing function=assign_etable elapsed_us=14792
+········End:     Assign etable .....................................................14.802ms
+function_timing function=assign_mtable elapsed_us=431
+······End:     Assign mtable .......................................................443.594µs
+function_timing function=assign_post_image_table_chip elapsed_us=3813
+····End:     Assign post image table chip ..........................................3.833ms
+function_timing function=assign_pre_image_table_chip elapsed_us=6286
+··End:     Assign pre image table chip .............................................6.368ms
+End:     Assign ....................................................................18.442ms
+function_timing function=circuit.assign_all_chips elapsed_us=18484
+Start:   permutation
+End:     permutation ...............................................................2.614ms
+function_timing function=circuit.constrain_permutations elapsed_us=2681
+phase_timing phase=setup.keygen_vk elapsed_ms=3966
+circuit_shape advice_columns=120 instance_columns=1 gates=264 gate_polys=632 gate_queried_cells=3209 advice_queries=434 instance_queries=2 fixed_queries=19 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=10 lookup_tracer_input_sets=19 lookup_tracer_input_exprs=40 lookup_tracer_table_exprs=25 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=31 shuffle_tracer_exprs=62 range_check_rels=31 permutation_columns=20 degree=6 blinding_factors=13
+Start:   Prepare assignment
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=0 instruction_entries=126 br_entries=1
+··Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=10
+··End:     Prepare image table assigner ............................................22.500µs
+··Start:   Prepare mtable
+trace_summary k=12 is_last_slice=true event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=44
+··End:     Prepare mtable ..........................................................51.719µs
+··Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=6
+··End:     Prepare memory info for etable ..........................................13.750µs
+End:     Prepare assignment ........................................................225.417µs
+function_timing function=circuit.prepare_assignment elapsed_us=344
+Start:   Assign
+··Start:   Assign bit table
+··Start:   Assign etable
+······Start:   etable.init
+··Start:   Init foreign table index
+··Start:   Init range chip
+function_timing function=etable.init elapsed_us=291
+··········End:     etable.init .....................................................302.604µs
+··········Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=33
+··········End:     etable.assign_pre_initialization_state ..........................41.198µs
+··········Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=5
+··········End:     etable.assign_rest_ops_first_step ...............................13.490µs
+··········Start:   etable.compute_rest_mops_and_jops
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=2
+··········End:     etable.compute_rest_mops_and_jops ...............................9.375µs
+··········Start:   etable.assign_entries
+function_timing function=etable.assign_entries elapsed_us=28
+··········End:     etable.assign_entries ...........................................37.292µs
+··········Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=init_foreign_table_index elapsed_us=678
+··········End:     Init foreign table index ........................................688.646µs
+··········Start:   Assign external host call table
+function_timing function=init_range_chip elapsed_us=6113
+function_timing function=assign_bit_table elapsed_us=6326
+··········End:     Init range chip .................................................6.268ms
+function_timing function=assign_external_host_call_table elapsed_us=5612
+········End:     Assign bit table ..................................................6.389ms
+········Start:   Assign pre image table chip
+········Start:   Assign context cont chip
+function_timing function=assign_context_cont_chip elapsed_us=10
+··········End:     Assign context cont chip ........................................21.666µs
+··········Start:   Assign post image table chip
+function_timing function=assign_post_image_table_chip elapsed_us=3179
+··········End:     Assign post image table chip ....................................3.273ms
+··········Start:   Assign frame table
+··········End:     Assign external host call table .................................10.123ms
+··········Start:   Assign mtable
+function_timing function=assign_frame_table elapsed_us=1052
+··········End:     Assign frame table ..............................................1.161ms
+function_timing function=assign_pre_image_table_chip elapsed_us=4691
+········End:     Assign pre image table chip .......................................4.704ms
+function_timing function=assign_mtable elapsed_us=323
+······End:     Assign mtable .......................................................333.594µs
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=16902
+····End:     etable.assign_padding_and_post_initialization_state ...................16.924ms
+function_timing function=assign_etable elapsed_us=17556
+··End:     Assign etable ...........................................................17.565ms
+End:     Assign ....................................................................17.887ms
+function_timing function=circuit.assign_all_chips elapsed_us=17921
+Start:   permutation
+End:     permutation ...............................................................49.323µs
+function_timing function=circuit.constrain_permutations elapsed_us=78
+Start:   Prepare assignment
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=0 instruction_entries=126 br_entries=1
+··Start:   Prepare image table assigner
+function_timing function=prepare_image_table_assigner elapsed_us=5
+··End:     Prepare image table assigner ............................................13.125µs
+··Start:   Prepare mtable
+trace_summary k=12 is_last_slice=true event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=2 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=42
+··End:     Prepare mtable ..........................................................49.688µs
+··Start:   Prepare memory info for etable
+function_timing function=prepare_memory_info_for_etable elapsed_us=6
+··End:     Prepare memory info for etable ..........................................13.646µs
+End:     Prepare assignment ........................................................185.417µs
+function_timing function=circuit.prepare_assignment elapsed_us=215
+Start:   Assign
+··Start:   Init range chip
+····Start:   Assign bit table
+····Start:   Assign etable
+········Start:   etable.init
+··Start:   Init foreign table index
+function_timing function=etable.init elapsed_us=1964
+··········End:     etable.init .....................................................2.005ms
+··········Start:   etable.assign_pre_initialization_state
+function_timing function=etable.assign_pre_initialization_state elapsed_us=20
+··········End:     etable.assign_pre_initialization_state ..........................28.698µs
+··········Start:   etable.assign_rest_ops_first_step
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=3
+··········End:     etable.assign_rest_ops_first_step ...............................11.458µs
+··········Start:   etable.compute_rest_mops_and_jops
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=2
+··········End:     etable.compute_rest_mops_and_jops ...............................56.615µs
+··········Start:   etable.assign_entries
+function_timing function=etable.assign_entries elapsed_us=30
+··········End:     etable.assign_entries ...........................................39.636µs
+··········Start:   etable.assign_padding_and_post_initialization_state
+function_timing function=init_foreign_table_index elapsed_us=6777
+··········End:     Init foreign table index ........................................6.813ms
+··········Start:   Assign external host call table
+function_timing function=assign_bit_table elapsed_us=9931
+··········End:     Assign bit table ................................................9.959ms
+··········Start:   Assign context cont chip
+function_timing function=assign_context_cont_chip elapsed_us=3
+··········End:     Assign context cont chip ........................................11.459µs
+··········Start:   Assign pre image table chip
+function_timing function=init_range_chip elapsed_us=10198
+··········End:     Init range chip .................................................10.211ms
+··········Start:   Assign post image table chip
+function_timing function=assign_external_host_call_table elapsed_us=4669
+··········End:     Assign external host call table .................................4.682ms
+··········Start:   Assign frame table
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=9511
+··········End:     etable.assign_padding_and_post_initialization_state .............9.522ms
+function_timing function=assign_etable elapsed_us=11892
+········End:     Assign etable .....................................................11.900ms
+········Start:   Assign mtable
+function_timing function=assign_frame_table elapsed_us=804
+········End:     Assign frame table ................................................816.094µs
+function_timing function=assign_mtable elapsed_us=511
+······End:     Assign mtable .......................................................521.876µs
+function_timing function=assign_post_image_table_chip elapsed_us=2982
+····End:     Assign post image table chip ..........................................3.040ms
+function_timing function=assign_pre_image_table_chip elapsed_us=4906
+··End:     Assign pre image table chip .............................................4.929ms
+End:     Assign ....................................................................15.142ms
+function_timing function=circuit.assign_all_chips elapsed_us=15177
+Start:   permutation
+End:     permutation ...............................................................2.223ms
+function_timing function=circuit.constrain_permutations elapsed_us=2296
+phase_timing phase=setup.circuit_data elapsed_ms=99
+phase_timing phase=setup.serialize_and_hash_vkey elapsed_ms=1
+phase_timing phase=setup.serialize_and_hash_circuit_data elapsed_ms=155
+phase_timing phase=setup.build_circuit_data_total elapsed_ms=4233
+[4/5] Computing checksum...
+phase_timing phase=setup.image_commitment elapsed_ms=14
+[5/5] Writing config...
+phase_timing phase=setup.serialize_and_hash_params elapsed_ms=7
+phase_timing phase=setup.serialize_config elapsed_ms=0
+The configuration is saved at "/home/debian/zkwasm-bench/campaigns/phase-memory-5workloads-2x-20261019-v1/pizero2/configs/temperature-base-low-k-checked-k12/params/temperature-base-low-k-checked-k12.zkwasm.config"
+phase_timing phase=setup.write_config elapsed_ms=8

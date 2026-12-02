@@ -1,0 +1,66 @@
+[package]
+name = "delphinus-zkwasm"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+ark-std = { version = "0.4.0", features = ["parallel"] }
+bitvec = "1.0.1"
+downcast-rs = "1.2.0"
+hex = "0.4.3"
+log = "0.4.17"
+num-integer = "0.1"
+num-bigint = { version = "0.4", features = ["rand"] }
+wabt = "0.10.0"
+rand = "0.8.4"
+specs = { path = "../specs" }
+strum = "0.24.1"
+strum_macros = "0.24.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0.58"
+ff = "0.12"
+sha2 = "0.10.6"
+anyhow.workspace = true
+cfg-if.workspace = true
+halo2_proofs.workspace = true
+halo2aggregator-s = { git = "https://github.com/DelphinusLab/halo2aggregator-s.git", tag = "stable-logup-shuffle-v1.0.1", optional = true }
+num-traits.workspace = true
+parity-wasm.workspace = true
+rayon.workspace = true
+regex.workspace = true
+wasmi.workspace = true
+
+# TODO put the host circuits into features
+
+zkwasm-host-circuits.workspace = true
+
+[dev-dependencies]
+rusty-fork = "0.3.0"
+
+[features]
+default = []
+timing = []
+compact-circuit = []
+low-k-capacity = ["specs/low-k-capacity"]
+unsafe-low-k = ["low-k-capacity", "specs/unsafe-low-k"]
+# Re-enable u8 range checks and represent each u16 as two checked bytes.
+# This extends unsafe-low-k so the original benchmark mode remains available.
+low-k-byte-range = ["unsafe-low-k"]
+# K12 profile with compact byte range checks for u8, u16 and common-range
+# values, plus bounded sparse zero-initialized linear memory.
+low-k-checked = ["low-k-capacity"]
+profile = ["ark-std/print-trace", "halo2_proofs/profile"]
+cuda = ["halo2_proofs/cuda", "specs/cuda"]
+uniform-circuit = []
+continuation = ["uniform-circuit", "specs/continuation"]
+# Isolated research profile: banked authenticated state, retained byte checks.
+# Never enabled by default or installed under the campaign CLI name.
+experimental-banked-continuation = ["low-k-checked", "continuation", "compact-circuit", "specs/banked-continuation", "dep:halo2aggregator-s"]
+
+[[bin]]
+name = "zkwasm-banked-experimental"
+path = "src/bin/zkwasm-banked-experimental.rs"
+required-features = ["experimental-banked-continuation"]

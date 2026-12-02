@@ -1,0 +1,304 @@
+   Compiling delphinus-zkwasm v0.1.0 (/home/debian/zkwasm-bench/experiments/low-k-continuation/engine/crates/zkwasm)
+warning: unused import: `super::utils::image_table::image_table_init_offset`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:10:5
+   |
+10 | use super::utils::image_table::image_table_init_offset;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `super::utils::image_table::GLOBAL_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:11:5
+   |
+11 | use super::utils::image_table::GLOBAL_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::utils::image_table::STACK_CAPABILITY`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:12:5
+   |
+12 | use super::utils::image_table::STACK_CAPABILITY;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::zkwasm_circuit::RESERVE_ROWS`
+  --> crates/zkwasm/src/circuits/image_table/mod.rs:13:5
+   |
+13 | use super::zkwasm_circuit::RESERVE_ROWS;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::prelude::ParallelSlice`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:7:5
+  |
+7 | use rayon::prelude::ParallelSlice;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::slice::ParallelSliceMut`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:8:5
+  |
+8 | use rayon::slice::ParallelSliceMut;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::iter::ParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:6:5
+  |
+6 | use rayon::iter::ParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `rayon::iter::IndexedParallelIterator`
+ --> crates/zkwasm/src/circuits/image_table/assign.rs:5:5
+  |
+5 | use rayon::iter::IndexedParallelIterator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `configure_in_post_init_memory_table` is never used
+   --> crates/zkwasm/src/circuits/mtable/mod.rs:498:32
+    |
+482 | impl<F: FieldExt> MemoryTableConfig<F> {
+    | -------------------------------------- method in this implementation
+...
+498 |     pub(in crate::circuits) fn configure_in_post_init_memory_table(
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: method `init_memory_offset` is never used
+   --> crates/zkwasm/src/circuits/utils/image_table.rs:185:19
+    |
+147 | impl ImageTableAssigner {
+    | ----------------------- method in this implementation
+...
+185 |     pub(crate) fn init_memory_offset(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: `delphinus-zkwasm` (lib) generated 10 warnings (run `cargo fix --lib -p delphinus-zkwasm` to apply 6 suggestions)
+warning: use of deprecated method `wasmi::MemoryInstance::get`: use get_into or get_value method instead
+  --> crates/zkwasm/tests/continuation_banked_vm.rs:66:23
+   |
+66 |     assert_eq!(memory.get(0, 8).unwrap(), 42u64.to_le_bytes());
+   |                       ^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `delphinus-zkwasm` (test "continuation_banked_vm") generated 1 warning
+    Finished release [optimized] target(s) in 2m 34s
+     Running tests/continuation_banked_vm.rs (/home/debian/zkwasm-bench/experiments/low-k-continuation/target/release/deps/continuation_banked_vm-5df6ff01f2af786c)
+
+running 1 test
+test banked_vm_k12_write_42_preserves_frames_globals_and_reads_after_boundary ... BANKED_VM k=12 slices=3 reference_heap_word=42
+circuit_shape advice_columns=353 instance_columns=1 gates=326 gate_polys=968 gate_queried_cells=3783 advice_queries=737 instance_queries=2 fixed_queries=124 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=45 lookup_tracer_input_sets=89 lookup_tracer_input_exprs=310 lookup_tracer_table_exprs=162 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=41 shuffle_tracer_exprs=82 range_check_rels=41 permutation_columns=92 degree=9 blinding_factors=13
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=4
+trace_summary k=12 is_last_slice=false event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=327
+function_timing function=prepare_memory_info_for_etable elapsed_us=3
+function_timing function=circuit.prepare_assignment elapsed_us=378
+function_timing function=assign_bit_table elapsed_us=256
+function_timing function=init_foreign_table_index elapsed_us=372
+function_timing function=etable.init elapsed_us=44
+function_timing function=etable.assign_pre_initialization_state elapsed_us=10
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=1
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=0
+function_timing function=etable.assign_entries elapsed_us=7
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=5025
+function_timing function=assign_etable elapsed_us=5507
+function_timing function=init_range_chip elapsed_us=8397
+function_timing function=assign_external_host_call_table elapsed_us=8151
+function_timing function=assign_mtable elapsed_us=2898
+function_timing function=assign_context_cont_chip elapsed_us=8023
+function_timing function=assign_frame_table elapsed_us=206
+function_timing function=assign_pre_image_table_chip elapsed_us=16231
+function_timing function=assign_post_image_table_chip elapsed_us=130253
+function_timing function=circuit.assign_all_chips elapsed_us=138816
+function_timing function=circuit.constrain_permutations elapsed_us=3
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=1
+trace_summary k=12 is_last_slice=false event_entries=672 event_capacity=672 event_padding_entries=0 event_padding_ratio_ppm=0 max_available_rows=3698 mtable_entries=1245 memory_writing_entries=576 raw_memory_ops=1244 raw_read_ops=669 raw_write_ops=575 mtable_read_entries=669 mtable_write_entries=575 mtable_init_entries=1 mtable_stack_entries=1242 mtable_heap_entries=3 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=672 padded_entries=672 rows_per_entry=4 live_rows=2688 padded_rows=2688 padding_rows=0
+row_usage table=mtable logical_entries=1245 max_available_rows=3698 estimated_padding_rows=2453
+trace_opcode opcode=bin events=95 raw_memory_ops=285 raw_read_ops=190 raw_write_ops=95
+trace_opcode opcode=brif events=95 raw_memory_ops=95 raw_read_ops=95 raw_write_ops=0
+trace_opcode opcode=call events=1 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+trace_opcode opcode=const events=194 raw_memory_ops=194 raw_read_ops=0 raw_write_ops=194
+trace_opcode opcode=foreignpluginstart events=1 raw_memory_ops=1 raw_read_ops=1 raw_write_ops=0
+trace_opcode opcode=localget events=95 raw_memory_ops=190 raw_read_ops=95 raw_write_ops=95
+trace_opcode opcode=localtee events=95 raw_memory_ops=190 raw_read_ops=95 raw_write_ops=95
+trace_opcode opcode=rel events=95 raw_memory_ops=285 raw_read_ops=190 raw_write_ops=95
+trace_opcode opcode=store events=1 raw_memory_ops=4 raw_read_ops=3 raw_write_ops=1
+function_timing function=prepare_mtable elapsed_us=626
+function_timing function=prepare_memory_info_for_etable elapsed_us=131
+function_timing function=circuit.prepare_assignment elapsed_us=770
+function_timing function=etable.init elapsed_us=1067
+function_timing function=etable.assign_pre_initialization_state elapsed_us=81
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=4
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=20
+function_timing function=init_foreign_table_index elapsed_us=2798
+function_timing function=assign_bit_table elapsed_us=4227
+function_timing function=init_range_chip elapsed_us=4239
+function_timing function=assign_context_cont_chip elapsed_us=1
+function_timing function=assign_external_host_call_table elapsed_us=2574
+function_timing function=assign_frame_table elapsed_us=2491
+function_timing function=assign_mtable elapsed_us=73887
+opcode_timing opcode=bin calls=95 total_ns=12334293 max_ns=206259 avg_ns=129834
+opcode_timing opcode=brif calls=95 total_ns=6290542 max_ns=153185 avg_ns=66216
+opcode_timing opcode=call calls=1 total_ns=8759 max_ns=8759 avg_ns=8759
+opcode_timing opcode=const calls=194 total_ns=5167171 max_ns=78963 avg_ns=26634
+opcode_timing opcode=foreignpluginstart calls=1 total_ns=60648 max_ns=60648 avg_ns=60648
+opcode_timing opcode=localget calls=95 total_ns=5565420 max_ns=127944 avg_ns=58583
+opcode_timing opcode=localtee calls=95 total_ns=5705729 max_ns=141555 avg_ns=60060
+opcode_timing opcode=rel calls=95 total_ns=18019157 max_ns=268869 avg_ns=189675
+opcode_timing opcode=store calls=1 total_ns=255147 max_ns=255147 avg_ns=255147
+function_timing function=etable.assign_entries elapsed_us=92729
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=44
+function_timing function=assign_etable elapsed_us=93964
+function_timing function=assign_pre_image_table_chip elapsed_us=117925
+function_timing function=assign_post_image_table_chip elapsed_us=280704
+function_timing function=circuit.assign_all_chips elapsed_us=285024
+function_timing function=circuit.constrain_permutations elapsed_us=376
+BANKED_VM mock_slice=0 passed
+circuit_shape advice_columns=353 instance_columns=1 gates=326 gate_polys=968 gate_queried_cells=3783 advice_queries=737 instance_queries=2 fixed_queries=124 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=45 lookup_tracer_input_sets=89 lookup_tracer_input_exprs=310 lookup_tracer_table_exprs=162 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=41 shuffle_tracer_exprs=82 range_check_rels=41 permutation_columns=92 degree=9 blinding_factors=13
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=3
+trace_summary k=12 is_last_slice=false event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=12
+function_timing function=prepare_memory_info_for_etable elapsed_us=2
+function_timing function=circuit.prepare_assignment elapsed_us=62
+function_timing function=etable.init elapsed_us=45
+function_timing function=etable.assign_pre_initialization_state elapsed_us=10
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=1
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=0
+function_timing function=etable.assign_entries elapsed_us=6
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=5058
+function_timing function=init_range_chip elapsed_us=8139
+function_timing function=assign_bit_table elapsed_us=8138
+function_timing function=assign_etable elapsed_us=8132
+function_timing function=init_foreign_table_index elapsed_us=8153
+function_timing function=assign_external_host_call_table elapsed_us=242
+function_timing function=assign_context_cont_chip elapsed_us=243
+function_timing function=assign_mtable elapsed_us=303
+function_timing function=assign_frame_table elapsed_us=303
+function_timing function=assign_pre_image_table_chip elapsed_us=16455
+function_timing function=assign_post_image_table_chip elapsed_us=123744
+function_timing function=circuit.assign_all_chips elapsed_us=132330
+function_timing function=circuit.constrain_permutations elapsed_us=2
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=1
+trace_summary k=12 is_last_slice=false event_entries=672 event_capacity=672 event_padding_entries=0 event_padding_ratio_ppm=0 max_available_rows=3698 mtable_entries=1251 memory_writing_entries=579 raw_memory_ops=1248 raw_read_ops=672 raw_write_ops=576 mtable_read_entries=672 mtable_write_entries=576 mtable_init_entries=3 mtable_stack_entries=1251 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=672 padded_entries=672 rows_per_entry=4 live_rows=2688 padded_rows=2688 padding_rows=0
+row_usage table=mtable logical_entries=1251 max_available_rows=3698 estimated_padding_rows=2447
+trace_opcode opcode=bin events=96 raw_memory_ops=288 raw_read_ops=192 raw_write_ops=96
+trace_opcode opcode=brif events=96 raw_memory_ops=96 raw_read_ops=96 raw_write_ops=0
+trace_opcode opcode=const events=192 raw_memory_ops=192 raw_read_ops=0 raw_write_ops=192
+trace_opcode opcode=localget events=96 raw_memory_ops=192 raw_read_ops=96 raw_write_ops=96
+trace_opcode opcode=localtee events=96 raw_memory_ops=192 raw_read_ops=96 raw_write_ops=96
+trace_opcode opcode=rel events=96 raw_memory_ops=288 raw_read_ops=192 raw_write_ops=96
+function_timing function=prepare_mtable elapsed_us=585
+function_timing function=prepare_memory_info_for_etable elapsed_us=123
+function_timing function=circuit.prepare_assignment elapsed_us=721
+function_timing function=etable.init elapsed_us=957
+function_timing function=etable.assign_pre_initialization_state elapsed_us=77
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=6
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=20
+function_timing function=init_foreign_table_index elapsed_us=2739
+function_timing function=assign_bit_table elapsed_us=4023
+function_timing function=assign_context_cont_chip elapsed_us=1
+function_timing function=init_range_chip elapsed_us=4306
+function_timing function=assign_external_host_call_table elapsed_us=2651
+function_timing function=assign_frame_table elapsed_us=2992
+opcode_timing opcode=bin calls=96 total_ns=11526390 max_ns=176907 avg_ns=120066
+opcode_timing opcode=brif calls=96 total_ns=6221089 max_ns=145074 avg_ns=64803
+opcode_timing opcode=const calls=192 total_ns=4842109 max_ns=56018 avg_ns=25219
+opcode_timing opcode=localget calls=96 total_ns=5231306 max_ns=104981 avg_ns=54492
+opcode_timing opcode=localtee calls=96 total_ns=5259508 max_ns=117425 avg_ns=54786
+opcode_timing opcode=rel calls=96 total_ns=17263498 max_ns=254887 avg_ns=179828
+function_timing function=etable.assign_entries elapsed_us=60919
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=26
+function_timing function=assign_etable elapsed_us=62024
+function_timing function=assign_mtable elapsed_us=55747
+function_timing function=assign_pre_image_table_chip elapsed_us=87320
+function_timing function=assign_post_image_table_chip elapsed_us=277844
+function_timing function=circuit.assign_all_chips elapsed_us=282259
+function_timing function=circuit.constrain_permutations elapsed_us=396
+BANKED_VM mock_slice=1 passed
+circuit_shape advice_columns=353 instance_columns=1 gates=327 gate_polys=969 gate_queried_cells=3786 advice_queries=737 instance_queries=2 fixed_queries=124 lookups=0 lookup_input_sets=0 lookup_input_exprs=0 lookup_table_exprs=0 lookup_tracer_entries=45 lookup_tracer_input_sets=89 lookup_tracer_input_exprs=310 lookup_tracer_table_exprs=162 shuffles=0 shuffle_units=0 shuffle_exprs=0 shuffle_tracer_units=41 shuffle_tracer_exprs=82 range_check_rels=41 permutation_columns=92 degree=9 blinding_factors=13
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=3
+trace_summary k=12 is_last_slice=true event_entries=0 event_capacity=672 event_padding_entries=672 event_padding_ratio_ppm=1000000 max_available_rows=3698 mtable_entries=0 memory_writing_entries=0 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0 mtable_read_entries=0 mtable_write_entries=0 mtable_init_entries=0 mtable_stack_entries=0 mtable_heap_entries=0 mtable_global_entries=0 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=0 padded_entries=672 rows_per_entry=4 live_rows=0 padded_rows=2688 padding_rows=2688
+row_usage table=mtable logical_entries=0 max_available_rows=3698 estimated_padding_rows=3698
+function_timing function=prepare_mtable elapsed_us=11
+function_timing function=prepare_memory_info_for_etable elapsed_us=2
+function_timing function=circuit.prepare_assignment elapsed_us=67
+function_timing function=init_foreign_table_index elapsed_us=145
+function_timing function=etable.init elapsed_us=44
+function_timing function=etable.assign_pre_initialization_state elapsed_us=10
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=1
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=0
+function_timing function=etable.assign_entries elapsed_us=6
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=5189
+function_timing function=init_range_chip elapsed_us=8415
+function_timing function=assign_etable elapsed_us=8383
+function_timing function=assign_context_cont_chip elapsed_us=11
+function_timing function=assign_external_host_call_table elapsed_us=8296
+function_timing function=assign_bit_table elapsed_us=8447
+function_timing function=assign_mtable elapsed_us=73
+function_timing function=assign_frame_table elapsed_us=259
+function_timing function=assign_post_image_table_chip elapsed_us=110495
+function_timing function=assign_pre_image_table_chip elapsed_us=124661
+function_timing function=circuit.assign_all_chips elapsed_us=133250
+function_timing function=circuit.constrain_permutations elapsed_us=3
+circuit_capacity k=12 domain_rows=4096 max_available_rows=3698 event_entries=672 maximal_pages=8 instruction_entries=31 br_entries=1
+function_timing function=prepare_image_table_assigner elapsed_us=1
+trace_summary k=12 is_last_slice=true event_entries=427 event_capacity=672 event_padding_entries=245 event_padding_ratio_ppm=364583 max_available_rows=3698 mtable_entries=793 memory_writing_entries=368 raw_memory_ops=788 raw_read_ops=425 raw_write_ops=363 mtable_read_entries=425 mtable_write_entries=363 mtable_init_entries=5 mtable_stack_entries=788 mtable_heap_entries=3 mtable_global_entries=2 init_memory_pages=1 last_allocated_memory_pages=1 max_allocated_memory_pages=1 max_memory_pages=1 context_inputs=0 context_outputs=0 external_host_calls=0
+row_usage table=etable live_entries=427 padded_entries=672 rows_per_entry=4 live_rows=1708 padded_rows=2688 padding_rows=980
+row_usage table=mtable logical_entries=793 max_available_rows=3698 estimated_padding_rows=2905
+trace_opcode opcode=bin events=59 raw_memory_ops=177 raw_read_ops=118 raw_write_ops=59
+trace_opcode opcode=brif events=59 raw_memory_ops=59 raw_read_ops=59 raw_write_ops=0
+trace_opcode opcode=brifeqz events=2 raw_memory_ops=2 raw_read_ops=2 raw_write_ops=0
+trace_opcode opcode=const events=122 raw_memory_ops=122 raw_read_ops=0 raw_write_ops=122
+trace_opcode opcode=foreignpluginstart events=1 raw_memory_ops=1 raw_read_ops=1 raw_write_ops=0
+trace_opcode opcode=globalget events=1 raw_memory_ops=2 raw_read_ops=1 raw_write_ops=1
+trace_opcode opcode=load events=2 raw_memory_ops=6 raw_read_ops=4 raw_write_ops=2
+trace_opcode opcode=localget events=59 raw_memory_ops=118 raw_read_ops=59 raw_write_ops=59
+trace_opcode opcode=localtee events=59 raw_memory_ops=118 raw_read_ops=59 raw_write_ops=59
+trace_opcode opcode=rel events=61 raw_memory_ops=183 raw_read_ops=122 raw_write_ops=61
+trace_opcode opcode=return events=2 raw_memory_ops=0 raw_read_ops=0 raw_write_ops=0
+function_timing function=prepare_mtable elapsed_us=404
+function_timing function=prepare_memory_info_for_etable elapsed_us=86
+function_timing function=circuit.prepare_assignment elapsed_us=502
+function_timing function=etable.init elapsed_us=1032
+function_timing function=etable.assign_pre_initialization_state elapsed_us=90
+function_timing function=etable.assign_rest_ops_first_step elapsed_us=11
+function_timing function=etable.compute_rest_mops_and_jops elapsed_us=16
+function_timing function=init_foreign_table_index elapsed_us=2886
+function_timing function=init_range_chip elapsed_us=4154
+function_timing function=assign_context_cont_chip elapsed_us=1
+function_timing function=assign_bit_table elapsed_us=4170
+function_timing function=assign_external_host_call_table elapsed_us=2477
+function_timing function=assign_frame_table elapsed_us=2489
+function_timing function=assign_mtable elapsed_us=49672
+opcode_timing opcode=bin calls=59 total_ns=7306451 max_ns=281888 avg_ns=123838
+opcode_timing opcode=brif calls=59 total_ns=4185482 max_ns=149963 avg_ns=70940
+opcode_timing opcode=brifeqz calls=2 total_ns=54889 max_ns=33537 avg_ns=27444
+opcode_timing opcode=const calls=122 total_ns=3099470 max_ns=77055 avg_ns=25405
+opcode_timing opcode=foreignpluginstart calls=1 total_ns=24111 max_ns=24111 avg_ns=24111
+opcode_timing opcode=globalget calls=1 total_ns=37648 max_ns=37648 avg_ns=37648
+opcode_timing opcode=load calls=2 total_ns=234481 max_ns=130074 avg_ns=117240
+opcode_timing opcode=localget calls=59 total_ns=3284342 max_ns=139667 avg_ns=55666
+opcode_timing opcode=localtee calls=59 total_ns=3370435 max_ns=116833 avg_ns=57126
+opcode_timing opcode=rel calls=61 total_ns=10753269 max_ns=303962 avg_ns=176283
+opcode_timing opcode=return calls=2 total_ns=14203 max_ns=7981 avg_ns=7101
+function_timing function=etable.assign_entries elapsed_us=63519
+function_timing function=etable.assign_padding_and_post_initialization_state elapsed_us=7635
+function_timing function=assign_etable elapsed_us=72339
+function_timing function=assign_pre_image_table_chip elapsed_us=83741
+function_timing function=assign_post_image_table_chip elapsed_us=253619
+function_timing function=circuit.assign_all_chips elapsed_us=257897
+function_timing function=circuit.constrain_permutations elapsed_us=378
+BANKED_VM mock_slice=2 passed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 5.91s
+
